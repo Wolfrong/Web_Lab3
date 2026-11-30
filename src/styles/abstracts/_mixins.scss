@@ -1,21 +1,52 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
+@use "variables" as v;
+
+@mixin container($max: v.$container-width, $gutter: v.$space-4) {
   width: 100%;
   max-width: $max;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: $gutter;
 }
 
-@mixin flex-center($gap: 8px) {
+@mixin flex-center($gap: v.$space-2) {
   display: flex;
   align-items: center;
   gap: $gap;
 }
 
+@mixin flex-layout($direction: row, $align: center, $justify: flex-start, $gap: v.$space-4) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin grid-layout($columns: 1, $gap: v.$space-4) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gap;
+}
+
+@mixin text-style($size: v.$font-size-base, $weight: 400, $line-height: v.$line-height-base) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+}
+
 @mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
+  @if $breakpoint == mobile {
+    @media (min-width: v.$breakpoint-mobile-min) and (max-width: v.$breakpoint-mobile-max) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: v.$breakpoint-tablet) {
+      @content;
+    }
   } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
+    @media (min-width: v.$breakpoint-desktop) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$breakpoint}";
   }
 }

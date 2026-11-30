@@ -1,6 +1,16 @@
-// _functions.scss
 @use "sass:math";
+@use "sass:color";
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+@function rem($pixels, $base: 16px) {
+  @if math.is-unitless($pixels) {
+    $pixels: $pixels * 1px;
+  }
+  @if math.is-unitless($base) {
+    $base: $base * 1px;
+  }
+  @return math.div($pixels, $base) * 1rem;
+}
+
+@function blend-color($foreground, $background, $weight: 50%) {
+  @return color.mix($foreground, $background, $weight);
 }

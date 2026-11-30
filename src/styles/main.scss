@@ -8,6 +8,6 @@
 @use "layout/header";
 @use "layout/footer";
 @use "pages/home";
-@use "components/index";
-@use "themes/index";
-@use "vendors/index";
+@use "components/index" as components;
+@use "themes/index" as themes;
+@use "vendors/index" as vendors;

@@ -1,8 +1,44 @@
-// _reset.scss
-@use "../abstracts/variables" as *;
+@use "../abstracts/variables" as v;
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body { background: #0f172a; color: #e2e8f0; font-family: $u-font-family; font-size: $u-font-base; }
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; height: auto; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: v.$color-background;
+  color: v.$color-text;
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-base;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid v.$color-primary;
+  outline-offset: 3px;
+}

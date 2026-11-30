@@ -1,14 +1,45 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+$color-primary: #0e9488;
+$color-primary-soft: #5bcbbd;
+$color-accent: #ff6b4a;
+$color-text: #10243e;
+$color-muted: #707788;
+$color-background: #ffffff;
+$color-surface: #f3f8f7;
+$color-border: #dce8e5;
+$color-success: #34c76f;
+$color-error: #ff4d62;
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$font-size-base: 16px;
+$line-height-base: 1.5;
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$container-width: 1200px;
+
+$breakpoint-mobile-min: 360px;
+$breakpoint-mobile-max: 390px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1280px;
+
+$u-space-1: $space-1;
+$u-space-2: $space-2;
+$u-space-3: $space-3;
+$u-space-4: $space-4;
+$u-space-5: $space-5;
+$u-font-base: $font-size-base;
+$u-font-family: $font-family-base;
+$u-color-bg: $color-background;
+$u-color-text: $color-text;
+$u-color-accent: $color-primary;
+$u-color-muted: $color-muted;
