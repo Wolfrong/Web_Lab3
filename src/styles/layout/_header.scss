@@ -52,11 +52,16 @@
 
 @media (max-width: 767px) {
   .site-nav {
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    gap: v.$space-3;
 
     &__list {
+      width: 100%;
       justify-content: center;
-      gap: v.$space-4;
+      column-gap: v.$space-4;
+      row-gap: 0;
     }
   }
 }

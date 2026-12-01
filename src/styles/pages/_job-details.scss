@@ -260,3 +260,13 @@
     padding: v.$space-6;
   }
 }
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .job-details__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .job-overview {
+    position: static;
+  }
+}
