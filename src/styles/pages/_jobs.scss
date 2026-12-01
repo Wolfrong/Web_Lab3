@@ -1,0 +1,243 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as fn;
+@use "../abstracts/mixins" as m;
+
+.jobs {
+  @include m.container();
+  display: grid;
+  gap: v.$space-5;
+  padding-block: v.$space-4 v.$space-8;
+  min-width: 0;
+
+  > .breadcrumbs {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(#{fn.rem(32)}, 3.5vw, #{fn.rem(48)});
+    letter-spacing: -0.03em;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: v.$space-5;
+    align-items: start;
+    min-width: 0;
+  }
+}
+
+.job-filters {
+  display: grid;
+  gap: v.$space-5;
+  min-width: 0;
+  padding: v.$space-5;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  background: v.$color-background;
+
+  &__title {
+    margin: 0;
+    font-size: fn.rem(22);
+  }
+
+  &__form {
+    display: grid;
+    gap: v.$space-5;
+  }
+
+  &__group {
+    display: grid;
+    gap: v.$space-3;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 v.$space-5;
+    border: 0;
+    border-bottom: 1px solid v.$color-border;
+  }
+
+  &__legend {
+    width: 100%;
+    margin-bottom: v.$space-4;
+    padding: 0;
+    font-weight: 700;
+    font-size: fn.rem(16);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+    min-width: 0;
+    font-size: fn.rem(14);
+    cursor: pointer;
+
+    input {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: v.$color-primary;
+      cursor: pointer;
+    }
+
+    span {
+      overflow-wrap: anywhere;
+    }
+
+    &:hover span {
+      color: v.$color-primary;
+    }
+  }
+
+  &__actions {
+    display: grid;
+    gap: v.$space-3;
+  }
+
+  &__apply,
+  &__reset {
+    min-height: 44px;
+    padding: v.$space-3 v.$space-4;
+    border: 1px solid v.$color-primary;
+    border-radius: v.$radius-sm;
+    font-weight: 600;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  &__apply {
+    background: v.$color-primary;
+    color: v.$color-background;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+
+  &__reset {
+    background: v.$color-background;
+    color: v.$color-primary;
+    cursor: pointer;
+
+    &:hover {
+      background: v.$color-surface;
+    }
+  }
+}
+
+.job-results {
+  display: grid;
+  align-content: start;
+  gap: v.$space-5;
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(#{fn.rem(21)}, 2.2vw, #{fn.rem(28)});
+  }
+
+  &__list {
+    @include m.grid-layout(1, v.$space-4);
+    min-width: 0;
+  }
+
+  .job-card {
+    min-height: 180px;
+    padding: v.$space-5;
+
+    &__salary {
+      color: v.$color-primary;
+      font-size: fn.rem(17);
+    }
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  padding-block: v.$space-3;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: v.$space-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    background: v.$color-background;
+    color: v.$color-muted;
+    font-size: fn.rem(14);
+    font-weight: 600;
+  }
+
+  &__item [aria-current="page"] {
+    border-color: v.$color-primary;
+    background: v.$color-primary;
+    color: v.$color-background;
+  }
+}
+
+@include m.respond(mobile) {
+  .jobs {
+    gap: v.$space-4;
+  }
+
+  .job-filters {
+    padding: v.$space-4;
+  }
+}
+
+@include m.respond(md) {
+  .jobs {
+    padding-top: v.$space-5;
+
+    &__layout {
+      grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
+    }
+  }
+
+  .job-results .job-card {
+    padding: v.$space-6;
+  }
+}
+
+@include m.respond(lg) {
+  .jobs__layout {
+    grid-template-columns: minmax(250px, 280px) minmax(0, 1fr);
+    gap: v.$space-7;
+  }
+
+  .job-filters {
+    padding: v.$space-6;
+  }
+
+  .job-results__list {
+    gap: v.$space-5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-filters__apply,
+  .job-filters__reset {
+    transition: none;
+  }
+}
