@@ -1,108 +1,57 @@
-# Web Labs Starter (Vite + json-server)
+# Job Board — Laboratory Work 3
 
-A forkable starter for a 4-lab web course (HTML, SCSS, JS + API).
-- **No UI frameworks**; SCSS with mixins & functions.
-- **ES Modules**, simple class-based structure.
-- **json-server** bundled for mock API.
-- **ESLint** preconfigured.
+Responsive web pages for an IT startup job board (variant 9). This version builds on the semantic HTML pages from Laboratory Work 2 and adds SCSS styling based on the Figma design.
 
-[API documentation](./api/API_MAP.md)
+## Pages
 
-## Quick start
-```bash
-npm install
-npm run dev:vite
-```
-- App: http://localhost:5173
-- API: http://localhost:5174
+- `index.html` — Home: job search layout, categories, featured jobs and companies.
+- `jobs.html` — Jobs catalog with filter controls and job cards.
+- `job-details.html` — details of the Senior Frontend Engineer role at FlowForge.
+- `apply.html` — application form with CV upload field and hiring process information.
 
-## Scripts Vite
-- `npm run dev:vite` – starts Vite + json-server concurrently
-- `npm run build:vite` – builds for production
-- `npm run preview:vite` – preview build locally
-- `npm run lint` – run ESLint
+The filter controls and application form are prepared as an interface; API-driven behavior is reserved for Laboratory Work 4.
 
-## Scripts Webpack
-- `npm run dev:webpack` – starts Webpack + json-server concurrently
-- `npm run build:webpack` – builds for production
-- `npm run preview:webpack` – preview build locally
-- `npm run lint` – run ESLint
+## Technologies
 
-## Folder structure
-```
-public/
-src/
-  assets/
-  styles/        # SCSS 7–1 architecture
-    abstracts/   # _variables.scss, _functions.scss, _mixins.scss
-    base/        # _reset.scss, _typography.scss
-    components/  # _button.scss, _card.scss ...
-    layout/      # _grid.scss, _header.scss, _footer.scss
-    pages/       # _home.scss, _list.scss, ...
-    themes/
-    vendors/
-    main.scss
-  js/
-    api/
-      http.js        # axios instance
-      endpoints.js   # REST endpoints
-    core/
-      store.js       # minimal state/pubsub
-      utils.js
-    components/
-      # class-based components (ListView, Paginator, etc.)
-    pages/
-      # controllers per route/page
-    main.js
-  index.html
-vite.config.js
-.eslintrc.cjs
-DEVLOG.md
-Prompts.md
+- Vite and Sass (SCSS)
+- EJS partial templates for shared HTML components
+- BEM class naming
+- ESLint
+- Responsive images using WebP and `srcset`
+
+## SCSS architecture (7-1)
+
+```text
+src/styles/
+  abstracts/    Variables, functions, mixins, custom grid system
+  base/         Reset, typography, utilities, animations, print styles
+  components/   Buttons, breadcrumbs, job cards
+  layout/       Header, footer, layout grid
+  pages/        Home, Jobs, Job Details, Apply
+  themes/       Theme extension point
+  vendors/      Third-party style extension point
+  main.scss     Entry point for styles
 ```
 
----
+The custom SCSS grid provides `container`, `row` and `col` mixins with configurable gutters. Layouts cover mobile widths of 360–390px, tablets from 768px and desktops from 1280px. Print styles and reduced-motion preferences are supported.
 
-## LAB 1 – Figma (Web + Mobile), 4 pages (BEGINNER-FRIENDLY)
-**Goal:** build simple desktop & mobile mockups and reusable elements.
+## Local setup
 
-### Required (6 pts)
-1) Colors: pick 3–5 main colors (background, text, accent).  
-2) Fonts: define 2 text styles (Headings, Body).  
-3) Components: Button (default + hover), Input (default).  
-4) Grids: 12-col (desktop ≥1280px), 4-col (mobile 360–390px).  
-5) Pages: Design **4 pages** in both desktop & mobile.
+```powershell
+npm.cmd install
+npm.cmd run dev:vite
+```
 
-### Optional (to 8 pts)
-6) Use Auto layout on sections (cards, lists, forms).  
-7) Create a small library: buttons, inputs, cards.
+The local site runs at `http://localhost:5173/` by default.
 
-### Bonus (to 10–12 pts)
-8) Prototype one flow (e.g., Search → Details → Form).  
-9) Basic accessibility: check color contrast, add focus state.
+Production build and lint check:
 
-**Submit:** Figma view link + short description of pages and chosen colors/fonts.
+```powershell
+npm.cmd run build:vite
+```
 
----
+The generated website is placed in `dist/`. The GitHub Pages deployment uses the `/Web_Lab3/` base path.
 
-## LAB 2 – HTML & Semantics (skeleton)
-- 4 pages with semantic tags (header/nav/main/section/article/aside/footer).
-- Accessible images (alt), forms with labels.  
-- (+) Extra: server-side templating (EJS/Pug) for repeated parts.
+Repository: https://github.com/Wolfrong/Web_Lab3
 
-## LAB 3 – SCSS & Responsive
-- SCSS 7–1, BEM.
-- Mixins & functions (grid, container, rem(), color helpers).
-- 3 breakpoints: 360–390 / 768 / ≥1280, responsive images.
-
-## LAB 4 – JS + API (json-server)
-- axios-based API client, list + filters + search + sort.
-- Pagination (buttons or infinite scroll).
-- Form with validation; localStorage cache.
-- (+) Optional: hash-router; debounce search; optimistic UI for likes.
-
----
-
-## Academic honesty / AI usage
-- Keep a weekly **DEVLOG.md** and **Prompts.md** if AI was used.
-- Unique prefixes in class/selectors encouraged to reduce plagiarism.
+Preview URL: https://wolfrong.github.io/Web_Lab3/
