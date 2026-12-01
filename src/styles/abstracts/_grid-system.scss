@@ -1,0 +1,21 @@
+@use "variables" as v;
+
+@mixin container($max-width: v.$container-width, $gutter: v.$space-4) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+@mixin row($columns: 12, $gutter: v.$space-4, $row-gutter: $gutter) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  column-gap: $gutter;
+  row-gap: $row-gutter;
+  min-width: 0;
+}
+
+@mixin col($span: 1) {
+  grid-column: span $span;
+  min-width: 0;
+}

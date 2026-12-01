@@ -1,9 +1,10 @@
 @use "../abstracts/variables" as v;
 @use "../abstracts/functions" as fn;
 @use "../abstracts/mixins" as m;
+@use "../abstracts/grid-system" as gs;
 
 .home {
-  @include m.container();
+  @include gs.container();
   display: grid;
   min-width: 0;
   gap: v.$space-8;
@@ -234,11 +235,12 @@
 
 .latest-jobs {
   &__list {
-    @include m.grid-layout(1, v.$space-4);
+    @include gs.row(1, v.$space-4);
     min-width: 0;
   }
 
   .job-card {
+    @include gs.col(1);
     min-height: 224px;
   }
 }
@@ -328,7 +330,7 @@
 
   .latest-jobs {
     &__list {
-      @include m.grid-layout(2, v.$space-4);
+      @include gs.row(2, v.$space-4);
     }
   }
 
@@ -358,7 +360,7 @@
 
   .latest-jobs {
     &__list {
-      @include m.grid-layout(3, v.$space-5);
+      @include gs.row(3, v.$space-5);
     }
   }
 
