@@ -1,0 +1,95 @@
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .skip-link,
+  .site-nav__list,
+  .site-footer__nav,
+  .hero__search,
+  .hero__button,
+  .job-banner__link,
+  .job-filters,
+  .pagination,
+  .job-detail__apply,
+  .job-overview__apply,
+  .apply-sidebar__back,
+  .application__submit {
+    display: none !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .hero,
+  .job-card,
+  .job-overview,
+  .application,
+  .apply-sidebar {
+    background: #fff !important;
+    border-color: #bbb;
+  }
+
+  .home,
+  .jobs,
+  .job-details,
+  .apply {
+    max-width: none;
+    padding: 0;
+    gap: 12pt;
+  }
+
+  .hero,
+  .jobs__layout,
+  .job-details__layout,
+  .apply__layout,
+  .site-footer {
+    display: block;
+  }
+
+  .categories__list,
+  .latest-jobs__list,
+  .startups__list,
+  .job-results__list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h1,
+  h2,
+  h3,
+  .job-card,
+  .category-card,
+  .job-overview,
+  .application__field {
+    break-inside: avoid;
+  }
+
+  .site-footer {
+    margin-top: 15pt;
+    padding-top: 10pt;
+  }
+}

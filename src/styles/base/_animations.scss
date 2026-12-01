@@ -1,0 +1,50 @@
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero,
+.job-overview,
+.apply-sidebar {
+  animation: appear 450ms ease-out both;
+}
+
+.categories,
+.latest-jobs,
+.startups,
+.job-results__list {
+  animation: fade 500ms ease-out both;
+}
+
+.jobs__title,
+.job-detail__header,
+.apply__header {
+  animation: slide 400ms ease-out both;
+}
+
+.job-card__title a,
+.categories__item a,
+.section-heading__link {
+  transition: color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
