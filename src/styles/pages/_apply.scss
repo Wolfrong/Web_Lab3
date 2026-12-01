@@ -1,0 +1,371 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as fn;
+@use "../abstracts/mixins" as m;
+
+.apply {
+  @include m.container();
+  display: grid;
+  gap: v.$space-5;
+  min-width: 0;
+  padding-block: v.$space-4 v.$space-8;
+
+  > .breadcrumbs {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  &__header {
+    display: grid;
+    gap: v.$space-2;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(#{fn.rem(30)}, 3.6vw, #{fn.rem(46)});
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: v.$space-6;
+    min-width: 0;
+  }
+}
+
+.application {
+  display: grid;
+  gap: v.$space-5;
+  min-width: 0;
+  padding: v.$space-5;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-lg;
+  background: v.$color-background;
+
+  &__title {
+    margin: 0;
+    font-size: clamp(#{fn.rem(21)}, 2.2vw, #{fn.rem(27)});
+    line-height: 1.3;
+  }
+
+  &__form,
+  &__group,
+  &__upload {
+    display: grid;
+    gap: v.$space-4;
+    min-width: 0;
+  }
+
+  &__group,
+  &__upload {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__upload {
+    padding-top: v.$space-5;
+    border-top: 1px solid v.$color-border;
+  }
+
+  &__legend {
+    width: 100%;
+    margin-bottom: v.$space-4;
+    padding: 0;
+    color: v.$color-text;
+    font-size: fn.rem(17);
+    font-weight: 700;
+  }
+
+  &__field {
+    display: grid;
+    gap: v.$space-2;
+    min-width: 0;
+  }
+
+  &__label {
+    color: v.$color-text;
+    font-size: fn.rem(14);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__input,
+  &__file {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    background: v.$color-background;
+    color: v.$color-text;
+    font: inherit;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+
+    &:focus-visible {
+      border-color: v.$color-primary;
+      box-shadow: 0 0 0 3px fn.blend-color(v.$color-primary, v.$color-background, 15%);
+    }
+  }
+
+  &__input {
+    padding: v.$space-3 v.$space-4;
+
+    &::placeholder {
+      color: v.$color-muted;
+      opacity: 1;
+    }
+  }
+
+  &__file {
+    min-height: 56px;
+    padding: v.$space-2;
+    cursor: pointer;
+
+    &::file-selector-button {
+      margin-right: v.$space-4;
+      padding: v.$space-2 v.$space-4;
+      border: 1px solid v.$color-border;
+      border-radius: v.$radius-sm;
+      background: v.$color-surface;
+      color: v.$color-text;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    &:hover::file-selector-button {
+      border-color: v.$color-primary;
+      background: fn.blend-color(v.$color-primary-soft, v.$color-background, 20%);
+    }
+  }
+
+  &__consent {
+    padding-top: v.$space-3;
+  }
+
+  &__consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: v.$space-3;
+    color: v.$color-text;
+    font-size: fn.rem(14);
+    line-height: 1.5;
+    cursor: pointer;
+
+    input {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: v.$color-primary;
+      cursor: pointer;
+    }
+  }
+
+  &__notice {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: fn.rem(13);
+    line-height: 1.6;
+  }
+
+  &__submit {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+.apply-sidebar {
+  display: grid;
+  gap: v.$space-5;
+  min-width: 0;
+
+  &__job {
+    display: grid;
+    justify-items: start;
+    gap: v.$space-3;
+    min-width: 0;
+    padding: v.$space-5;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+    background: v.$color-surface;
+  }
+
+  &__job-title {
+    margin: 0;
+    font-size: fn.rem(22);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  &__company {
+    margin: 0;
+    color: v.$color-primary;
+    font-size: fn.rem(16);
+    font-weight: 700;
+  }
+
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+    min-width: 0;
+    margin: v.$space-2 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: v.$space-2 v.$space-3;
+      border: 1px solid v.$color-border;
+      border-radius: v.$radius-sm;
+      background: v.$color-background;
+      color: v.$color-primary;
+      font-size: fn.rem(13);
+      font-weight: 600;
+    }
+  }
+
+  &__back {
+    width: 100%;
+    margin-top: v.$space-2;
+    text-align: center;
+  }
+}
+
+.hiring-process {
+  display: grid;
+  gap: v.$space-3;
+  min-width: 0;
+  padding: v.$space-5;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-lg;
+  background: v.$color-background;
+
+  &__title {
+    margin: 0;
+    font-size: fn.rem(22);
+    line-height: 1.3;
+  }
+
+  &__description {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: fn.rem(14);
+  }
+
+  &__list {
+    display: grid;
+    gap: v.$space-5;
+    margin: v.$space-3 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: hiring-step;
+  }
+
+  &__step {
+    position: relative;
+    min-width: 0;
+    padding-left: 48px;
+    counter-increment: hiring-step;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: v.$color-primary;
+      color: v.$color-background;
+      font-size: fn.rem(14);
+      font-weight: 700;
+      content: counter(hiring-step);
+    }
+
+    &:not(:last-child)::after {
+      position: absolute;
+      top: 40px;
+      bottom: -20px;
+      left: 16px;
+      width: 2px;
+      background: v.$color-border;
+      content: "";
+    }
+
+    h3 {
+      margin: 0 0 v.$space-2;
+      font-size: fn.rem(16);
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0;
+      color: v.$color-muted;
+      font-size: fn.rem(14);
+      line-height: 1.6;
+    }
+  }
+}
+
+@include m.respond(mobile) {
+  .apply {
+    gap: v.$space-4;
+  }
+
+  .application,
+  .apply-sidebar__job,
+  .hiring-process {
+    padding: v.$space-4;
+  }
+
+  .application__file::file-selector-button {
+    margin-right: v.$space-2;
+    padding-inline: v.$space-3;
+  }
+}
+
+@include m.respond(md) {
+  .apply {
+    gap: v.$space-6;
+    padding-top: v.$space-5;
+  }
+
+  .application {
+    padding: v.$space-6;
+
+    &__form {
+      gap: v.$space-5;
+    }
+  }
+
+  .apply-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@include m.respond(lg) {
+  .apply__layout {
+    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+    gap: v.$space-7;
+  }
+
+  .apply-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .application__input,
+  .application__file,
+  .application__file::file-selector-button {
+    transition: none;
+  }
+}
