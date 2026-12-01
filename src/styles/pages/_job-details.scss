@@ -1,0 +1,262 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as fn;
+@use "../abstracts/mixins" as m;
+
+.job-details {
+  @include m.container();
+  display: grid;
+  gap: v.$space-4;
+  min-width: 0;
+  padding-block: v.$space-4 v.$space-8;
+
+  > .breadcrumbs {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: v.$space-6;
+    min-width: 0;
+  }
+}
+
+.job-detail {
+  display: grid;
+  gap: v.$space-6;
+  min-width: 0;
+
+  &__header {
+    display: grid;
+    justify-items: start;
+    gap: v.$space-3;
+    min-width: 0;
+    padding: v.$space-5;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+    background: v.$color-background;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(#{fn.rem(30)}, 4vw, #{fn.rem(46)});
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  &__company {
+    margin: 0;
+    color: v.$color-primary;
+    font-size: fn.rem(18);
+    font-weight: 700;
+  }
+
+  &__meta,
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__meta li {
+    padding: v.$space-1 v.$space-3;
+    border-radius: v.$radius-sm;
+    background: v.$color-surface;
+    color: v.$color-text;
+    font-size: fn.rem(13);
+    font-weight: 600;
+  }
+
+  &__posted {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: fn.rem(14);
+  }
+
+  &__skills li {
+    padding: v.$space-2 v.$space-3;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    color: v.$color-primary;
+    background: v.$color-surface;
+    font-size: fn.rem(13);
+    font-weight: 600;
+  }
+
+  &__apply {
+    justify-self: stretch;
+    width: 100%;
+    margin-top: v.$space-2;
+    text-align: center;
+  }
+
+  &__section {
+    display: grid;
+    gap: v.$space-4;
+    min-width: 0;
+    padding-bottom: v.$space-5;
+    border-bottom: 1px solid v.$color-border;
+
+    h2 {
+      margin: 0;
+      font-size: clamp(#{fn.rem(21)}, 2.4vw, #{fn.rem(27)});
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      color: v.$color-muted;
+      line-height: 1.75;
+    }
+
+    ul {
+      display: grid;
+      gap: v.$space-3;
+      margin: 0;
+      padding-left: v.$space-5;
+      color: v.$color-text;
+      line-height: 1.65;
+    }
+
+    li {
+      padding-left: v.$space-1;
+      overflow-wrap: anywhere;
+    }
+
+    li::marker {
+      color: v.$color-primary;
+    }
+  }
+}
+
+.job-overview {
+  display: grid;
+  align-content: start;
+  gap: v.$space-3;
+  min-width: 0;
+  padding: v.$space-5;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-lg;
+  background: v.$color-surface;
+
+  &__title {
+    margin: 0;
+    font-size: fn.rem(23);
+    line-height: 1.3;
+  }
+
+  &__salary {
+    margin: v.$space-2 0 0;
+    color: v.$color-primary;
+    font-size: clamp(#{fn.rem(26)}, 3vw, #{fn.rem(32)});
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+
+  &__salary-note {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: fn.rem(13);
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    gap: v.$space-4 v.$space-2;
+    min-width: 0;
+    margin: v.$space-3 0 0;
+    padding-block: v.$space-5;
+    border-top: 1px solid v.$color-border;
+    border-bottom: 1px solid v.$color-border;
+
+    dt {
+      color: v.$color-muted;
+      overflow-wrap: anywhere;
+    }
+
+    dd {
+      min-width: 0;
+      margin: 0;
+      font-weight: 700;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__apply {
+    width: 100%;
+    margin-top: v.$space-2;
+  }
+}
+
+@include m.respond(mobile) {
+  .job-detail {
+    &__header {
+      padding: v.$space-4;
+    }
+
+    &__title {
+      font-size: fn.rem(30);
+    }
+  }
+
+  .job-overview {
+    padding: v.$space-4;
+  }
+}
+
+@include m.respond(md) {
+  .job-details {
+    gap: v.$space-5;
+    padding-block: v.$space-5 v.$space-8;
+
+    &__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(245px, 32%);
+      gap: v.$space-5;
+    }
+  }
+
+  .job-detail {
+    &__header {
+      padding: v.$space-6;
+    }
+
+    &__apply {
+      justify-self: start;
+      width: auto;
+      min-width: 170px;
+    }
+  }
+
+  .job-overview {
+    position: sticky;
+    top: v.$space-5;
+  }
+}
+
+@include m.respond(lg) {
+  .job-details {
+    &__layout {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: v.$space-7;
+    }
+  }
+
+  .job-detail {
+    gap: v.$space-7;
+  }
+
+  .job-overview {
+    padding: v.$space-6;
+  }
+}
