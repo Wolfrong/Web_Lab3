@@ -1,0 +1,37 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.breadcrumbs {
+  @include m.container();
+  padding-block: v.$space-5;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: v.$space-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    font-size: 14px;
+    color: v.$color-muted;
+
+    &[aria-current="page"] {
+      color: v.$color-text;
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: v.$color-primary;
+    }
+  }
+
+  &__item + &__item::before {
+    content: "/";
+    margin-right: v.$space-2;
+    color: v.$color-muted;
+  }
+}

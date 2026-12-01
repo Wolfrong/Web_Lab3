@@ -1,6 +1,62 @@
-// _header.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
 
-.u-header { border-bottom: 1px solid rgba(255,255,255,.1); }
-.u-nav { @include container(); @include flex-center(16px); justify-content: space-between; padding-block: 12px; }
-.u-menu { @include flex-center(12px); list-style: none; margin: 0; padding: 0; }
+.site-header {
+  background: v.$color-background;
+  border-bottom: 1px solid v.$color-border;
+}
+
+.site-nav {
+  @include m.container();
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: v.$space-4;
+  padding-block: v.$space-4;
+
+  &__logo {
+    color: v.$color-primary;
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-5;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item a {
+    display: inline-block;
+    padding-block: v.$space-2;
+    font-weight: 600;
+    transition: color 160ms ease;
+
+    &:hover,
+    &[aria-current="page"] {
+      color: v.$color-primary;
+    }
+
+    &[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .site-nav {
+    justify-content: center;
+
+    &__list {
+      justify-content: center;
+      gap: v.$space-4;
+    }
+  }
+}

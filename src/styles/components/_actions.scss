@@ -1,0 +1,84 @@
+@use "../abstracts/variables" as v;
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: -100px;
+  left: v.$space-4;
+  padding: v.$space-3 v.$space-4;
+  border-radius: v.$radius-sm;
+  background: v.$color-primary;
+  color: v.$color-background;
+
+  &:focus {
+    top: v.$space-4;
+  }
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$space-4;
+  flex-wrap: wrap;
+
+  &__link {
+    color: v.$color-primary;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.hero__button,
+.job-banner__link,
+.job-detail__apply,
+.job-overview__apply,
+.apply-sidebar__back,
+.application__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: v.$space-3 v.$space-5;
+  border: 1px solid v.$color-primary;
+  border-radius: v.$radius-sm;
+  background: v.$color-primary;
+  color: v.$color-background;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: v.$color-text;
+    background: v.$color-text;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+}
+
+.apply-sidebar__back {
+  border-color: v.$color-border;
+  background: v.$color-background;
+  color: v.$color-primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a,
+  .site-footer a,
+  .job-card,
+  .hero__button,
+  .job-banner__link,
+  .job-detail__apply,
+  .job-overview__apply,
+  .apply-sidebar__back,
+  .application__submit {
+    transition: none;
+  }
+}

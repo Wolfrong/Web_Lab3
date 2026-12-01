@@ -30,7 +30,7 @@ function renderEjsPages() {
 }
 
 export default defineConfig(({ command }) => ({
-  base: command === "build" ? "/Web_2026/" : "/",
+  base: command === "build" ? "/Web_Lab3/" : "/",
   plugins: [renderEjsPages()],
   server: { port: 5173, open: true },
   preview: { port: 4173 },
