@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Browse open IT startup jobs and explore opportunities by category, work type and experience level.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <title>Job Board | Jobs</title>
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
@@ -13,6 +16,7 @@
   <%- include('./src/templates/partials/header.ejs', { activePage: 'jobs' }) %>
 
   <main class="jobs" id="main-content">
+    <a class="page-back" href="./index.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back</a>
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
@@ -27,8 +31,9 @@
     <div class="jobs__layout">
       <aside class="job-filters" aria-labelledby="job-filters-title">
         <h2 class="job-filters__title" id="job-filters-title" data-i18n="jobs.filters.title">Filters</h2>
+        <button class="job-filters__toggle" type="button" aria-controls="job-filters-form" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#filter"></use></svg><span>Filters</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#chevron"></use></svg></button>
 
-        <form class="job-filters__form" aria-label="Job filters" data-i18n-aria-label="jobs.filters.aria">
+        <form class="job-filters__form" id="job-filters-form" aria-label="Job filters" data-i18n-aria-label="jobs.filters.aria">
           <fieldset class="job-filters__group">
             <legend class="job-filters__legend" data-i18n="jobs.filters.category">Category</legend>
             <label class="job-filters__option"><input type="checkbox" name="category" value="frontend"> <span data-i18n="jobs.filters.values.frontend">Frontend</span></label>
@@ -60,6 +65,7 @@
       </aside>
 
       <section class="job-results" id="job-results" aria-labelledby="job-results-title">
+        <div class="job-results__chips" aria-label="Selected filters"><span>Frontend <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span><span>Remote <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span><span>Junior <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span></div>
         <header class="job-results__header">
           <h2 class="job-results__title" id="job-results-title" data-i18n="jobs.results.title">Available jobs</h2>
         </header>
@@ -72,11 +78,13 @@
 
         <nav class="pagination" aria-label="Job listing pages" data-i18n-aria-label="jobs.pagination.aria">
           <ol class="pagination__list">
+            <li class="pagination__item pagination__item--arrow"><a href="./jobs.html" aria-label="Previous page"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg></a></li>
             <li class="pagination__item"><span aria-current="page">1</span></li>
             <li class="pagination__item"><span>2</span></li>
             <li class="pagination__item"><span>3</span></li>
             <li class="pagination__item"><span>4</span></li>
             <li class="pagination__item"><span>5</span></li>
+            <li class="pagination__item pagination__item--arrow"><a href="./jobs.html" aria-label="Next page"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a></li>
           </ol>
         </nav>
       </section>
@@ -84,5 +92,6 @@
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'jobs' }) %>
+  <script type="module" src="/src/js/ui.js"></script>
 </body>
 </html>

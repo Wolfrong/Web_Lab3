@@ -1,18 +1,18 @@
 $color-primary: #0e9488;
 $color-primary-soft: #5bcbbd;
 $color-accent: #ff6b4a;
+$color-banner: #087d73;
 $color-text: #10243e;
 $color-muted: #707788;
 $color-background: #ffffff;
 $color-surface: #f3f8f7;
-$color-border: #dce8e5;
+$color-border: #e2e7e6;
 $color-success: #34c76f;
 $color-error: #ff4d62;
-
-$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$font-family-base: "Inter", Arial, sans-serif;
+$font-family-heading: "Montserrat", "Inter", Arial, sans-serif;
 $font-size-base: 16px;
 $line-height-base: 1.5;
-
 $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
@@ -21,17 +21,14 @@ $space-5: 24px;
 $space-6: 32px;
 $space-7: 48px;
 $space-8: 64px;
-
-$radius-sm: 6px;
-$radius-md: 12px;
-$radius-lg: 18px;
-$container-width: 1200px;
-
+$radius-sm: 5px;
+$radius-md: 8px;
+$radius-lg: 8px;
+$container-width: 1140px;
 $breakpoint-mobile-min: 360px;
 $breakpoint-mobile-max: 390px;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1280px;
-
 $u-space-1: $space-1;
 $u-space-2: $space-2;
 $u-space-3: $space-3;

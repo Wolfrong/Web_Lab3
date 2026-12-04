@@ -1,374 +1,74 @@
 @use "../abstracts/variables" as v;
-@use "../abstracts/functions" as fn;
-@use "../abstracts/mixins" as m;
-
-.apply {
-  @include m.container();
-  display: grid;
-  gap: v.$space-5;
-  min-width: 0;
-  padding-block: v.$space-4 v.$space-8;
-
-  > .breadcrumbs {
-    max-width: none;
-    padding-inline: 0;
-  }
-
-  &__header {
-    display: grid;
-    gap: v.$space-2;
-    min-width: 0;
-  }
-
-  &__title {
-    margin: 0;
-    font-size: clamp(#{fn.rem(30)}, 3.6vw, #{fn.rem(46)});
-    letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
-  }
-
-  &__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: v.$space-6;
-    min-width: 0;
-  }
+.apply { display: block; width: 100%; height: 997px; margin: 0; padding: 48px 0 0; }
+.apply > .breadcrumbs,.apply__header,.apply__layout { width: min(1140px,calc(100% - 32px)); margin-inline: auto; }
+.apply__header { margin-top: 32px; height: 48px; }
+.apply__title { font-size: 40px; line-height: 48px; font-weight: 700; }
+.apply__mobile-title { display: none; }
+.apply__layout { display: grid; grid-template-columns: 752px 364px; gap: 24px; align-items: start; margin-top: 32px; }
+.application { grid-column: 1; display: block; width: 752px; height: 769px; padding: 24px; border: 1px solid v.$color-border; border-radius: 8px; background: #fff; }
+.application__title { display: none; }
+.application__form { display: block; }
+.application__group,.application__upload { padding: 0; margin: 0; border: 0; min-width: 0; }
+.application__legend { padding: 0; margin: 0 0 16px; font-weight: 700; font-size: 18px; line-height: 28px; }
+.application__group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; }
+.application__group legend { grid-column: 1/-1; }
+.application__field { display: flex; flex-direction: column; gap: 8px; }
+.application__label { font-size: 14px; line-height: 20px; font-weight: 600; }
+.application__input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid v.$color-border; border-radius: 5px; background: white; color: v.$color-text; }
+.application__input:focus { border-color: v.$color-primary; }
+.application__upload { margin-top: 16px; }
+.application__dropzone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 250px; border: 2px dashed #a4cfca; border-radius: 8px; text-align: center; background: v.$color-surface; color: v.$color-text; cursor: pointer; }
+.application__upload-icon { width: 40px; height: 40px; color: v.$color-primary; }
+.application__dropzone strong { font-size: 16px; }
+.application__dropzone span { font-size: 14px; }
+.application__dropzone small { font-size: 12px; color: v.$color-muted; }
+.application__browse { display: inline-flex; height: 36px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid v.$color-primary; border-radius: 5px; color: v.$color-primary; background: #fff; font-weight: 600; }
+.application__file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.application__consent { margin-top: 16px; }
+.application__consent-label { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 24px; }
+.application__consent-label input { width: 18px; height: 18px; margin: 0; accent-color: v.$color-primary; }
+.application__notice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.application__submit { width: 245px; height: 44px; margin-top: 16px; }
+.apply-sidebar { grid-column: 2; display: flex; flex-direction: column; gap: 24px; }
+.apply-sidebar__job,.hiring-process { width: 364px; border: 1px solid v.$color-border; border-radius: 8px; background: white; }
+.apply-sidebar__job { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 144px; padding: 20px; }
+.apply-sidebar__job-title { font-size: 18px; line-height: 28px; }
+.apply-sidebar__company { font-size: 14px; line-height: 20px; color: v.$color-primary; }
+.apply-sidebar__skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.apply-sidebar__skills li { padding: 2px 8px; border-radius: 5px; color: v.$color-primary; background: v.$color-surface; font-size: 12px; }
+.apply-sidebar__back { display: none; }
+.hiring-process { height: 325px; padding: 16px; }
+.hiring-process__title { font-size: 18px; line-height: 28px; }
+.hiring-process__description { margin-top: 8px; color: v.$color-muted; font-size: 14px; }
+.hiring-process__list { display: grid; gap: 12px; margin: 16px 0 0; padding: 0 0 0 24px; }
+.hiring-process__step h3 { font-size: 14px; line-height: 20px; }
+.hiring-process__step p { margin-top: 4px; color: v.$color-muted; font-size: 13px; line-height: 18px; }
+@media (min-width:768px) and (max-width:1199px) {
+ .apply { height: auto; padding: 40px 16px 64px; }
+ .apply__layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,32%); }
+ .application,.apply-sidebar__job,.hiring-process { width: auto; height: auto; }
+ .application__group { grid-template-columns: 1fr; }
 }
-
-.application {
-  display: grid;
-  gap: v.$space-5;
-  min-width: 0;
-  padding: v.$space-5;
-  border: 1px solid v.$color-border;
-  border-radius: v.$radius-lg;
-  background: v.$color-background;
-
-  &__title {
-    margin: 0;
-    font-size: clamp(#{fn.rem(21)}, 2.2vw, #{fn.rem(27)});
-    line-height: 1.3;
-  }
-
-  &__form,
-  &__group,
-  &__upload {
-    display: grid;
-    gap: v.$space-4;
-    min-width: 0;
-  }
-
-  &__group,
-  &__upload {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  &__upload {
-    padding-top: v.$space-5;
-    border-top: 1px solid v.$color-border;
-  }
-
-  &__legend {
-    width: 100%;
-    margin-bottom: v.$space-4;
-    padding: 0;
-    color: v.$color-text;
-    font-size: fn.rem(17);
-    font-weight: 700;
-  }
-
-  &__field {
-    display: grid;
-    gap: v.$space-2;
-    min-width: 0;
-  }
-
-  &__label {
-    color: v.$color-text;
-    font-size: fn.rem(14);
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  &__input,
-  &__file {
-    width: 100%;
-    min-width: 0;
-    min-height: 48px;
-    border: 1px solid v.$color-border;
-    border-radius: v.$radius-sm;
-    background: v.$color-background;
-    color: v.$color-text;
-    font: inherit;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
-
-    &:focus-visible {
-      border-color: v.$color-primary;
-      box-shadow: 0 0 0 3px fn.blend-color(v.$color-primary, v.$color-background, 15%);
-    }
-  }
-
-  &__input {
-    padding: v.$space-3 v.$space-4;
-
-    &::placeholder {
-      color: v.$color-muted;
-      opacity: 1;
-    }
-  }
-
-  &__file {
-    min-height: 56px;
-    padding: v.$space-2;
-    font-size: fn.rem(14);
-    cursor: pointer;
-
-    &::file-selector-button {
-      margin-right: v.$space-4;
-      padding: v.$space-2 v.$space-4;
-      border: 1px solid v.$color-border;
-      border-radius: v.$radius-sm;
-      background: v.$color-surface;
-      color: v.$color-text;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 180ms ease, border-color 180ms ease;
-    }
-
-    &:hover::file-selector-button {
-      border-color: v.$color-primary;
-      background: fn.blend-color(v.$color-primary-soft, v.$color-background, 20%);
-    }
-  }
-
-  &__consent {
-    padding-top: v.$space-3;
-  }
-
-  &__consent-label {
-    display: flex;
-    align-items: flex-start;
-    gap: v.$space-3;
-    min-width: 0;
-    color: v.$color-text;
-    font-size: fn.rem(14);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-
-    input {
-      flex: 0 0 18px;
-      width: 18px;
-      height: 18px;
-      margin: 2px 0 0;
-      accent-color: v.$color-primary;
-      cursor: pointer;
-    }
-  }
-
-  &__notice {
-    margin: 0;
-    color: v.$color-muted;
-    font-size: fn.rem(13);
-    line-height: 1.6;
-  }
-
-  &__submit {
-    width: 100%;
-    min-height: 50px;
-  }
-}
-
-.apply-sidebar {
-  display: grid;
-  gap: v.$space-5;
-  min-width: 0;
-
-  &__job {
-    display: grid;
-    justify-items: start;
-    gap: v.$space-3;
-    min-width: 0;
-    padding: v.$space-5;
-    border: 1px solid v.$color-border;
-    border-radius: v.$radius-lg;
-    background: v.$color-surface;
-  }
-
-  &__job-title {
-    margin: 0;
-    font-size: fn.rem(22);
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  &__company {
-    margin: 0;
-    color: v.$color-primary;
-    font-size: fn.rem(16);
-    font-weight: 700;
-  }
-
-  &__skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: v.$space-2;
-    min-width: 0;
-    margin: v.$space-2 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-      padding: v.$space-2 v.$space-3;
-      border: 1px solid v.$color-border;
-      border-radius: v.$radius-sm;
-      background: v.$color-background;
-      color: v.$color-primary;
-      font-size: fn.rem(13);
-      font-weight: 600;
-    }
-  }
-
-  &__back {
-    width: 100%;
-    margin-top: v.$space-2;
-    text-align: center;
-  }
-}
-
-.hiring-process {
-  display: grid;
-  gap: v.$space-3;
-  min-width: 0;
-  padding: v.$space-5;
-  border: 1px solid v.$color-border;
-  border-radius: v.$radius-lg;
-  background: v.$color-background;
-
-  &__title {
-    margin: 0;
-    font-size: fn.rem(22);
-    line-height: 1.3;
-  }
-
-  &__description {
-    margin: 0;
-    color: v.$color-muted;
-    font-size: fn.rem(14);
-  }
-
-  &__list {
-    display: grid;
-    gap: v.$space-5;
-    margin: v.$space-3 0 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: hiring-step;
-  }
-
-  &__step {
-    position: relative;
-    min-width: 0;
-    padding-left: 48px;
-    counter-increment: hiring-step;
-
-    &::before {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: v.$color-primary;
-      color: v.$color-background;
-      font-size: fn.rem(14);
-      font-weight: 700;
-      content: counter(hiring-step);
-    }
-
-    &:not(:last-child)::after {
-      position: absolute;
-      top: 40px;
-      bottom: -20px;
-      left: 16px;
-      width: 2px;
-      background: v.$color-border;
-      content: "";
-    }
-
-    h3 {
-      margin: 0 0 v.$space-2;
-      font-size: fn.rem(16);
-      line-height: 1.4;
-    }
-
-    p {
-      margin: 0;
-      color: v.$color-muted;
-      font-size: fn.rem(14);
-      line-height: 1.6;
-    }
-  }
-}
-
-@include m.respond(mobile) {
-  .apply {
-    gap: v.$space-4;
-  }
-
-  .application,
-  .apply-sidebar__job,
-  .hiring-process {
-    padding: v.$space-4;
-  }
-
-  .application__file::file-selector-button {
-    margin-right: v.$space-2;
-    padding-inline: v.$space-3;
-  }
-}
-
-@include m.respond(md) {
-  .apply {
-    gap: v.$space-6;
-    padding-top: v.$space-5;
-  }
-
-  .application {
-    padding: v.$space-6;
-
-    &__form {
-      gap: v.$space-5;
-    }
-  }
-
-  .apply-sidebar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-
-@include m.respond(lg) {
-  .apply__layout {
-    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
-    gap: v.$space-7;
-  }
-
-  .apply-sidebar {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .application__input,
-  .application__file,
-  .application__file::file-selector-button {
-    transition: none;
-  }
+@media (max-width:767px) {
+ .apply { height: 1630px; padding: 32px 16px 0; }
+ .apply > .breadcrumbs { display: none; }
+ .apply__header { margin: 16px 0 0; width: 100%; height: 48px; }
+ .apply__title { display: none; }
+ .apply__mobile-title { display: block; font-size: 40px; line-height: 48px; white-space: nowrap; }
+ .apply__layout { display: flex; flex-direction: column; gap: 16px; width: 100%; margin: 16px 0 0; }
+ .apply-sidebar { display: contents; }
+ .apply-sidebar__job { order: 0; width: 100%; height: 156px; padding: 16px; }
+ .application { order: 1; width: 100%; height: 924px; padding: 16px; }
+ .application__title { display: none; }
+ .application__group { display: flex; flex-direction: column; gap: 16px; }
+ .application__legend { margin-bottom: 16px; }
+ .application__field { gap: 8px; }
+ .application__input { height: 54px; }
+ .application__upload { margin-top: 16px; }
+ .application__dropzone { height: 250px; gap: 12px; }
+ .application__consent { margin-top: 16px; }
+ .application__consent-label { align-items: flex-start; }
+ .application__submit { display: flex; width: 245px; margin: 16px auto 0; }
+ .hiring-process { order: 2; width: 100%; height: 338px; padding: 16px; }
+ .hiring-process__list { gap: 12px; margin-top: 16px; }
 }

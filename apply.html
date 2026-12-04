@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Apply for the Senior Frontend Engineer position at FlowForge on Job Board.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <title>Job Board | Apply</title>
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
@@ -13,6 +16,7 @@
   <%- include('./src/templates/partials/header.ejs', { activePage: 'apply' }) %>
 
   <main class="apply" id="main-content">
+    <a class="page-back" href="./job-details.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back to job details</a>
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
@@ -23,7 +27,7 @@
     </nav>
 
     <header class="apply__header">
-      <h1 class="apply__title" data-i18n="apply.title">Apply for Senior Frontend Engineer</h1>
+      <h1 class="apply__title" data-i18n="apply.title">Apply for Senior Frontend Engineer</h1><h1 class="apply__mobile-title">Application form</h1>
     </header>
 
     <div class="apply__layout">
@@ -61,9 +65,8 @@
 
           <fieldset class="application__upload">
             <legend class="application__legend" data-i18n="apply.form.uploadCv">Upload CV</legend>
-            <label class="application__label" for="candidate-cv" data-i18n="apply.form.cvHelp">Choose your CV (PDF, DOC or DOCX)</label>
-            <input class="application__file" id="candidate-cv" name="cv" type="file"
-                   accept=".pdf,.doc,.docx" required>
+            <label class="application__dropzone" for="candidate-cv"><svg class="application__upload-icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#upload"></use></svg><strong>Upload your resume</strong><span>Drag and drop your CV here, or browse files</span><span class="application__browse">Choose file</span><small>PDF, DOC or DOCX</small></label>
+            <input class="application__file" id="candidate-cv" name="cv" type="file" accept=".pdf,.doc,.docx" required>
           </fieldset>
 
           <div class="application__consent">

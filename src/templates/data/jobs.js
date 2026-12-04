@@ -1,4 +1,3 @@
-// Example listings for the HTML pages. API integration is added in Lab 4.
 export const homeJobs = [
   {
     "id": "job-1-title",

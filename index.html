@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Find IT startup jobs, explore open roles and discover companies hiring on Job Board.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <title>Job Board | Home</title>
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
@@ -43,51 +46,54 @@
     <section class="categories" id="categories" aria-labelledby="categories-title">
       <header class="section-heading">
         <h2 class="section-heading__title" id="categories-title" data-i18n="home.categories.title">Popular category</h2>
-        <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All</a>
+        <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
       <ul class="categories__list">
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.musicAudio">Music &amp; Audio</a><span>350 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.finance">Finance</a><span>170 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.dataScience">Data Science</a><span>57 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.social">Social</a><span>112 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.design">Design</a><span>357 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.programming">Programming</a><span>312 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.marketing">Marketing</a><span>112 Open positions</span></li>
-        <li class="categories__item"><a href="./jobs.html" data-i18n="home.categories.animation">Animation</a><span>101 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#music"></use></svg><a href="./jobs.html" data-i18n="home.categories.musicAudio">Music &amp; Audio</a><span>350 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#finance"></use></svg><a href="./jobs.html" data-i18n="home.categories.finance">Finance</a><span>170 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#science"></use></svg><a href="./jobs.html" data-i18n="home.categories.dataScience">Data Science</a><span>57 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#social"></use></svg><a href="./jobs.html" data-i18n="home.categories.social">Social</a><span>112 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#design"></use></svg><a href="./jobs.html" data-i18n="home.categories.design">Design</a><span>357 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#code"></use></svg><a href="./jobs.html" data-i18n="home.categories.programming">Programming</a><span>312 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#marketing"></use></svg><a href="./jobs.html" data-i18n="home.categories.marketing">Marketing</a><span>112 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#animation"></use></svg><a href="./jobs.html" data-i18n="home.categories.animation">Animation</a><span>101 Open positions</span></li>
       </ul>
+      <a class="section-heading__link-mobile" href="./jobs.html">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
     </section>
-
-    <aside class="job-banner" aria-labelledby="job-banner-title">
-      <h2 class="job-banner__title" id="job-banner-title" data-i18n="home.banner.title">Looking for a job in a startup?</h2>
-      <p class="job-banner__description" data-i18n="home.banner.description">Apply for a job in 5 minutes and reach the IT realms.</p>
-      <a class="job-banner__link" href="./jobs.html" data-i18n="home.banner.findJob">Find job</a>
-    </aside>
 
     <section class="latest-jobs" id="latest-jobs" aria-labelledby="latest-jobs-title">
       <header class="section-heading">
         <h2 class="section-heading__title" id="latest-jobs-title" data-i18n="home.latestJobs.title">Latest jobs</h2>
-        <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All</a>
+        <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
       <div class="latest-jobs__list">
         <% for (const job of homeJobs) { %>
         <%- include('./src/templates/partials/job-card.ejs', { job }) %>
         <% } %>
       </div>
+      <a class="section-heading__link-mobile" href="./jobs.html">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
     </section>
 
     <section class="startups" id="startups-hiring" aria-labelledby="startups-title">
       <header class="section-heading">
         <h2 class="section-heading__title" id="startups-title" data-i18n="home.startups.title">Startups hiring</h2>
-        <a class="section-heading__link" href="#startups-hiring" data-i18n="common.viewAll">View All</a>
+        <a class="section-heading__link" href="#startups-hiring" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
       <ul class="startups__list">
-        <li class="startups__item"><article><h3>PixelNest</h3><p>12 Open positions</p></article></li>
-        <li class="startups__item"><article><h3>CloudSprout</h3><p>9 Open positions</p></article></li>
-        <li class="startups__item"><article><h3>FlowForge</h3><p>6 Open positions</p></article></li>
-        <li class="startups__item"><article><h3>StackHarbor</h3><p>4 Open positions</p></article></li>
-        <li class="startups__item"><article><h3>BrightStack</h3><p>8 Open positions</p></article></li>
+        <li class="startups__item"><article><span class="startups__logo" aria-hidden="true"><svg class="ui-icon"><use href="./images/icons.svg#design"></use></svg></span><h3>PixelNest</h3><p>12 Open positions</p></article></li>
+        <li class="startups__item"><article><span class="startups__logo" aria-hidden="true"><svg class="ui-icon"><use href="./images/icons.svg#science"></use></svg></span><h3>CloudSprout</h3><p>9 Open positions</p></article></li>
+        <li class="startups__item"><article><span class="startups__logo" aria-hidden="true"><svg class="ui-icon"><use href="./images/icons.svg#code"></use></svg></span><h3>FlowForge</h3><p>6 Open positions</p></article></li>
+        <li class="startups__item"><article><span class="startups__logo" aria-hidden="true"><svg class="ui-icon"><use href="./images/icons.svg#finance"></use></svg></span><h3>StackHarbor</h3><p>4 Open positions</p></article></li>
+        <li class="startups__item"><article><span class="startups__logo" aria-hidden="true"><svg class="ui-icon"><use href="./images/icons.svg#briefcase"></use></svg></span><h3>BrightStack</h3><p>8 Open positions</p></article></li>
       </ul>
+      <a class="section-heading__link-mobile" href="#startups-hiring">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
     </section>
+    <aside class="job-banner" aria-labelledby="job-banner-title">
+      <h2 class="job-banner__title" id="job-banner-title" data-i18n="home.banner.title">Looking for a job in a startup?</h2>
+      <p class="job-banner__description" data-i18n="home.banner.description">Apply for a job in 5 minutes and reach the IT realms.</p>
+      <a class="job-banner__link" href="./jobs.html" data-i18n="home.banner.findJob">Find job</a>
+    </aside>
+
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'home' }) %>

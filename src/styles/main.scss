@@ -7,11 +7,11 @@
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
+@use "components/index" as components;
 @use "pages/home";
 @use "pages/jobs";
 @use "pages/job-details";
 @use "pages/apply";
-@use "components/index" as components;
 @use "themes/index" as themes;
 @use "vendors/index" as vendors;
 @use "base/animations";
