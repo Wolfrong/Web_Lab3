@@ -6,7 +6,7 @@
   <meta name="description" content="Apply for the Senior Frontend Engineer position at FlowForge on Job Board.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <title>Job Board | Apply</title>
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
@@ -36,8 +36,9 @@
 
         <form class="application__form" id="application-form" aria-describedby="application-notice">
           <fieldset class="application__group">
-            <legend class="application__legend" data-i18n="apply.form.personalDetails">Personal details</legend>
+            <legend class="application__legend" data-i18n="apply.form.personalDetails">Your personal information</legend>
 
+            <div class="application__fields">
             <div class="application__field">
               <label class="application__label" for="candidate-name" data-i18n="apply.form.fullName">Full name</label>
               <input class="application__input" id="candidate-name" name="name" type="text"
@@ -59,19 +60,23 @@
             <div class="application__field">
               <label class="application__label" for="candidate-linkedin" data-i18n="apply.form.linkedin">LinkedIn profile link</label>
               <input class="application__input" id="candidate-linkedin" name="linkedin" type="url"
-                     placeholder="https://www.linkedin.com/in/alexmorgan">
+                     placeholder="linkedin.com/in/alexmorgan">
+            </div>
             </div>
           </fieldset>
 
           <fieldset class="application__upload">
             <legend class="application__legend" data-i18n="apply.form.uploadCv">Upload CV</legend>
-            <label class="application__dropzone" for="candidate-cv"><svg class="application__upload-icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#upload"></use></svg><strong>Upload your resume</strong><span>Drag and drop your CV here, or browse files</span><span class="application__browse">Choose file</span><small>PDF, DOC or DOCX</small></label>
+            <div class="application__upload-interface">
+              <label class="application__dropzone" for="candidate-cv"><img class="application__upload-icon" src="./images/figma-icons/file-fill.svg" alt="" aria-hidden="true"><strong>Drop your CV here</strong><span>Or</span><span class="application__browse-text">Browse</span></label>
+              <label class="application__browse" for="candidate-cv">Upload Now</label>
+            </div>
             <input class="application__file" id="candidate-cv" name="cv" type="file" accept=".pdf,.doc,.docx" required>
           </fieldset>
 
           <div class="application__consent">
             <label class="application__consent-label" for="privacy-consent">
-              <input id="privacy-consent" name="privacyConsent" type="checkbox" required>
+              <input id="privacy-consent" name="privacyConsent" type="checkbox" aria-label="I agree to the processing of my personal data" required>
               <span data-i18n="apply.form.privacyConsent">I agree to the processing of my personal data</span>
             </label>
           </div>
@@ -84,7 +89,7 @@
       </section>
 
       <aside class="apply-sidebar" aria-label="Application information" data-i18n-aria-label="apply.sidebar.aria">
-        <section class="apply-sidebar__job" aria-labelledby="applying-for-title">
+        <section class="apply-sidebar__job" aria-labelledby="applying-for-title"><span class="apply-sidebar__logo" aria-hidden="true"><svg class="apply-sidebar__logo-mark"><use href="./images/icons.svg#company-globe"></use></svg></span>
           <h2 class="apply-sidebar__job-title" id="applying-for-title" data-i18n="details.title">Senior Frontend Engineer</h2>
           <p class="apply-sidebar__company">FlowForge</p>
           <ul class="apply-sidebar__skills" aria-label="Tech stack" data-i18n-aria-label="jobs.techStack">
@@ -120,3 +125,7 @@
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'apply' }) %>
 </body>
 </html>
+
+
+
+

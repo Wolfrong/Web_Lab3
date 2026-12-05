@@ -6,7 +6,7 @@
   <meta name="description" content="Explore the Senior Frontend Engineer position at FlowForge, including responsibilities, requirements and benefits.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <title>Job Board | Senior Frontend Engineer</title>
   <script type="application/ld+json">
   {
@@ -31,7 +31,7 @@
           }
       },
       "skills": "React, TypeScript, OpenGL",
-      "jobBenefits": "Equity options, flexible hours, learning budget, 30 days off"
+      "jobBenefits": "Equity options, flexible hours, 30 days off, learning budget"
   }
   </script>
   <link rel="stylesheet" href="/src/styles/main.scss">
@@ -52,12 +52,15 @@
     <a class="page-back" href="./jobs.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back to all jobs</a>
     <h1 class="job-details__mobile-title">Details</h1>
     <header class="job-detail__header">
-      <div class="job-detail__brand-icon" aria-hidden="true"><svg class="ui-icon"><use href="./images/icons.svg#code"></use></svg></div>
+      <div class="job-detail__brand-icon" aria-hidden="true"></div>
       <div class="job-detail__summary">
         <h1 class="job-detail__title" id="job-detail-title" data-i18n="details.title">Senior Frontend Engineer</h1>
         <p class="job-detail__company">FlowForge</p>
-        <ul class="job-detail__meta" aria-label="Job characteristics"><li>Remote</li><li>Full-time</li><li>Senior</li></ul>
-        <p class="job-detail__posted">Posted 2 days ago</p>
+        <div class="job-detail__status-row">
+          <ul class="job-detail__meta" aria-label="Job characteristics"><li>Remote</li><li>Full-time</li><li>Senior</li></ul>
+          <p class="job-detail__posted">Posted 2 days ago</p>
+        </div>
+        <ul class="job-detail__skills" aria-label="Tech stack"><li>React</li><li>TypeScript</li><li>OpenGL</li></ul>
       </div>
       <div class="job-detail__actions"><button class="job-detail__save" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-detail__apply" href="./apply.html">Apply now</a></div>
     </header>
@@ -101,14 +104,14 @@
           <ul>
             <li data-i18n="details.sections.benefits.equity">Equity options</li>
             <li data-i18n="details.sections.benefits.flexibleHours">Flexible hours</li>
-            <li data-i18n="details.sections.benefits.learningBudget">Learning budget</li>
             <li data-i18n="details.sections.benefits.daysOff">30 days off</li>
+            <li data-i18n="details.sections.benefits.learningBudget">Learning budget</li>
           </ul>
         </section>
       </article>
       <aside class="job-overview" aria-labelledby="job-overview-title">
         <h2 class="job-overview__title" id="job-overview-title">Job Overview</h2>
-        <p class="job-overview__salary">$75,000–$95,000</p>
+        <p class="job-overview__salary">$75,000 - $95,000</p>
         <p class="job-overview__salary-note">Per year before taxes</p>
         <dl class="job-overview__details"><dt>Location</dt><dd>Remote</dd><dt>Type</dt><dd>Full-time</dd><dt>Level</dt><dd>Senior</dd><dt>Applicants</dt><dd>18</dd></dl>
         <div class="job-overview__actions"><button class="job-overview__save" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-overview__apply" href="./apply.html">Apply now</a></div>
@@ -121,3 +124,9 @@
   <script type="module" src="/src/js/ui.js"></script>
 </body>
 </html>
+
+
+
+
+
+

@@ -6,7 +6,7 @@
   <meta name="description" content="Browse open IT startup jobs and explore opportunities by category, work type and experience level.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <title>Job Board | Jobs</title>
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
@@ -16,7 +16,7 @@
   <%- include('./src/templates/partials/header.ejs', { activePage: 'jobs' }) %>
 
   <main class="jobs" id="main-content">
-    <a class="page-back" href="./index.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back</a>
+    <a class="page-back" href="./index.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Home</a>
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
@@ -30,7 +30,7 @@
 
     <div class="jobs__layout">
       <aside class="job-filters" aria-labelledby="job-filters-title">
-        <h2 class="job-filters__title" id="job-filters-title" data-i18n="jobs.filters.title">Filters</h2>
+        <div class="job-filters__header"><h2 class="job-filters__title" id="job-filters-title" data-i18n="jobs.filters.title">Filters</h2><button class="job-filters__clear" type="reset" form="job-filters-form" data-i18n="jobs.filters.clear">Clear all</button></div>
         <button class="job-filters__toggle" type="button" aria-controls="job-filters-form" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#filter"></use></svg><span>Filters</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#chevron"></use></svg></button>
 
         <form class="job-filters__form" id="job-filters-form" aria-label="Job filters" data-i18n-aria-label="jobs.filters.aria">
@@ -45,7 +45,7 @@
 
           <fieldset class="job-filters__group">
             <legend class="job-filters__legend" data-i18n="jobs.filters.workType">Work type</legend>
-            <label class="job-filters__option"><input type="checkbox" name="workType" value="remote"> <span data-i18n="jobs.filters.values.remote">Remote</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="workType" value="remote" checked> <span data-i18n="jobs.filters.values.remote">Remote</span></label>
             <label class="job-filters__option"><input type="checkbox" name="workType" value="hybrid"> <span data-i18n="jobs.filters.values.hybrid">Hybrid</span></label>
             <label class="job-filters__option"><input type="checkbox" name="workType" value="on-site"> <span data-i18n="jobs.filters.values.onsite">On-site</span></label>
           </fieldset>
@@ -58,21 +58,21 @@
           </fieldset>
 
           <div class="job-filters__actions">
-            <button class="job-filters__apply" type="button" disabled data-i18n="jobs.filters.apply">Apply filters</button>
+            <button class="job-filters__apply" type="submit" data-i18n="jobs.filters.apply">Apply filters</button>
             <button class="job-filters__reset" type="reset" data-i18n="jobs.filters.clear">Clear all</button>
           </div>
         </form>
       </aside>
 
       <section class="job-results" id="job-results" aria-labelledby="job-results-title">
-        <div class="job-results__chips" aria-label="Selected filters"><span>Frontend <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span><span>Remote <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span><span>Junior <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span></div>
+        <div class="job-results__chips" aria-label="Selected filters"><span>Remote <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span></div>
         <header class="job-results__header">
           <h2 class="job-results__title" id="job-results-title" data-i18n="jobs.results.title">Available jobs</h2>
         </header>
 
         <div class="job-results__list">
           <% for (const job of catalogJobs) { %>
-          <%- include('./src/templates/partials/job-card.ejs', { job }) %>
+          <%- include('./src/templates/partials/job-card.ejs', { job, variant: 'catalog' }) %>
           <% } %>
         </div>
 
@@ -95,3 +95,5 @@
   <script type="module" src="/src/js/ui.js"></script>
 </body>
 </html>
+
+

@@ -4,11 +4,11 @@
     <ul class="site-nav__list">
       <li class="site-nav__item"><a href="./index.html"<% if (activePage === 'home') { %> aria-current="page"<% } %> data-i18n="nav.home">Home</a></li>
       <li class="site-nav__item"><a href="./jobs.html"<% if (activePage === 'jobs') { %> aria-current="page"<% } %> data-i18n="nav.jobs">Jobs</a></li>
-      <li class="site-nav__item"><a href="<%= activePage === 'home' ? '#startups-hiring' : './index.html#startups-hiring' %>" data-i18n="nav.companies">Companies</a></li>
+      
     </ul>
     <details class="site-nav__mobile-menu"><summary aria-label="Open navigation"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#menu"></use></svg></summary>
       <ul class="site-nav__mobile-list">
-        <li><a href="./index.html">Home</a></li><li><a href="./jobs.html">Jobs</a></li><li><a href="./index.html#startups-hiring">Companies</a></li>
+        <li><a href="./index.html">Home</a></li><li><a href="./jobs.html">Jobs</a></li>
       </ul>
     </details>
   </nav>

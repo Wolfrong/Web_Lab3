@@ -1,8 +1,18 @@
 <article class="job-card" aria-labelledby="<%= job.id %>">
-  <p class="job-card__company"><%= job.company %></p>
-  <h3 class="job-card__title" id="<%= job.id %>"><% if (job.href) { %><a href="<%= job.href %>" data-i18n="jobs.listings.<%= job.id %>.title"><%= job.title %></a><% } else { %><span data-i18n="jobs.listings.<%= job.id %>.title"><%= job.title %></span><% } %></h3>
-  <ul class="job-card__tags"<% if (job.tagLabel) { %> aria-label="<%= job.tagLabel %>"<% } %>>
-    <% for (const tag of job.tags) { %><li><%= tag %></li><% } %>
-  </ul>
-  <p class="job-card__salary"><%= job.salary %></p>
+  <% if (variant === 'home') { %>
+    <h3 class="job-card__title" id="<%= job.id %>"><% if (job.href) { %><a href="<%= job.href %>"><%= job.title %></a><% } else { %><span><%= job.title %></span><% } %></h3>
+    <p class="job-card__salary"><span class="job-card__contract"><%= job.tags[1].replace('Full-time', 'Full-Time') %></span><span>Salary: <%= job.salary.replace('–', ' - ') %></span></p>
+    <div class="job-card__employer"><span class="job-card__employer-logo" aria-hidden="true"></span><div><strong><%= job.company %></strong><span><%= job.tags[0] %></span></div><button class="job-card__save" type="button" aria-label="Save <%= job.title %>"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg></button></div>
+  <% } else { %>
+    <div class="job-card__logo" aria-hidden="true"></div>
+    <div class="job-card__content"><h3 class="job-card__title" id="<%= job.id %>"><% if (job.href) { %><a href="<%= job.href %>"><%= job.title %></a><% } else { %><span><%= job.title %></span><% } %></h3>
+      <p class="job-card__company"><%= job.company %> <span>·</span> <%= job.tags[0] %> <span>·</span> <%= job.tags[job.tags.length-1] %></p>
+      <% if (job.stack) { %><ul class="job-card__tags"><% for (const tag of job.stack) { %><li><%= tag %></li><% } %></ul><% } %>
+    </div>
+    <div class="job-card__aside"><strong class="job-card__salary"><%= job.salary.replace('–', ' - ') %></strong><p class="job-card__posted">2d ago</p><div class="job-card__buttons"><button type="button" aria-label="Save <%= job.title %>" class="job-card__save"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span class="job-card__save-label">Save</span></button><a class="job-card__apply" href="<%= job.href || './job-details.html' %>">Apply</a></div></div>
+  <% } %>
 </article>
+
+
+
+

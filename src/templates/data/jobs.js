@@ -124,6 +124,7 @@ export const catalogJobs = [
     "company": "FlowForge",
     "title": "Senior Frontend Engineer",
     "href": "./job-details.html",
+    "stack": ["React", "TypeScript", "OpenGL"],
     "tags": [
       "Remote",
       "Full-time",
@@ -185,3 +186,6 @@ export const catalogJobs = [
     "salary": "$70,000–$95,000"
   }
 ];
+
+
+
