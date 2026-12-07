@@ -6,6 +6,7 @@
   display: block;
   padding: 0;
   margin: 0;
+  background: #fff;
 }
 
 .hero__content {
@@ -744,6 +745,10 @@
   .startups .section-heading__title {
     font-size: 40px;
     line-height: 48px;
+  }
+
+  .home .cta {
+  background-color: #fff;
   }
 
 }
