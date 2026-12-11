@@ -12,6 +12,43 @@ if (filtersToggle && filtersPanel) {
 }
 
 if (filtersForm && filtersChips) {
+  const pageSize = 4;
+  let currentPage = 1;
+  let matchingCards = [...jobCards];
+  const pagination = document.querySelector(".pagination");
+
+  const renderPage = () => {
+    const totalPages = Math.max(1, Math.ceil(matchingCards.length / pageSize));
+    currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+    const visible = new Set(matchingCards.slice((currentPage - 1) * pageSize, currentPage * pageSize));
+    for (const card of jobCards) {
+      card.hidden = !visible.has(card);
+    }
+    for (const button of pagination?.querySelectorAll("[data-page]") ?? []) {
+      const value = button.dataset.page;
+      if (value === "prev" || value === "next") {
+        button.disabled = value === "prev" ? currentPage === 1 : currentPage === totalPages;
+      } else {
+        const number = Number(value);
+        button.closest("li").hidden = number > totalPages;
+        if (number === currentPage) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      }
+    }
+  };
+
+  pagination?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-page]");
+    if (!button || button.disabled) { return; }
+    const value = button.dataset.page;
+    currentPage = value === "prev" ? currentPage - 1 : value === "next" ? currentPage + 1 : Number(value);
+    renderPage();
+  });
+  renderPage();
+
   const categoryForTitle = (title) => {
     const value = title.toLowerCase();
     if (value.includes("frontend")) { return "frontend"; }
@@ -28,15 +65,17 @@ if (filtersForm && filtersChips) {
     const workTypes = values("workType");
     const levels = values("level");
 
-    for (const card of jobCards) {
+    matchingCards = jobCards.filter((card) => {
       const title = card.querySelector(".job-card__title")?.textContent.trim() ?? "";
       const companyLine = card.querySelector(".job-card__company")?.textContent.toLowerCase() ?? "";
       const category = categoryForTitle(title);
       const matchesCategory = !categories.length || categories.includes(category);
       const matchesWork = !workTypes.length || workTypes.some((type) => companyLine.includes(type));
       const matchesLevel = !levels.length || levels.some((level) => companyLine.includes(level));
-      card.hidden = !(matchesCategory && matchesWork && matchesLevel);
-    }
+      return matchesCategory && matchesWork && matchesLevel;
+    });
+    currentPage = 1;
+    renderPage();
 
     filtersChips.replaceChildren();
     for (const input of filtersForm.querySelectorAll('input[type="checkbox"]:checked')) {

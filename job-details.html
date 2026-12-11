@@ -43,7 +43,7 @@
 
   <main class="job-details" id="main-content">
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
-      <ol class="breadcrumbs__list">
+      <ol class="breadcrumbs__list u-m-0 u-p-0">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
         <li class="breadcrumbs__item"><a href="./jobs.html" data-i18n="common.jobsCatalog">Jobs Catalog</a></li>
         <li class="breadcrumbs__item" aria-current="page" data-i18n="details.title">Senior Frontend Engineer</li>
@@ -62,7 +62,7 @@
         </div>
         <ul class="job-detail__skills" aria-label="Tech stack"><li>React</li><li>TypeScript</li><li>OpenGL</li></ul>
       </div>
-      <div class="job-detail__actions"><button class="job-detail__save" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-detail__apply" href="./apply.html">Apply now</a></div>
+      <div class="job-detail__actions"><button class="job-detail__save" type="button" disabled aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-detail__apply" href="./apply.html">Apply now</a></div>
     </header>
     <div class="job-details__layout">
       <article class="job-detail" aria-label="Job description">
@@ -114,14 +114,13 @@
         <p class="job-overview__salary">$75,000 - $95,000</p>
         <p class="job-overview__salary-note">Per year before taxes</p>
         <dl class="job-overview__details"><dt>Location</dt><dd>Remote</dd><dt>Type</dt><dd>Full-time</dd><dt>Level</dt><dd>Senior</dd><dt>Applicants</dt><dd>18</dd></dl>
-        <div class="job-overview__actions"><button class="job-overview__save" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-overview__apply" href="./apply.html">Apply now</a></div>
+        <div class="job-overview__actions"><button class="job-overview__save" type="button" disabled aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-overview__apply" href="./apply.html">Apply now</a></div>
       </aside>
     </div>
     <a class="job-details__bottom-apply" href="./apply.html">Apply now <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'details' }) %>
-  <script type="module" src="/src/js/ui.js"></script>
 </body>
 </html>
 

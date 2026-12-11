@@ -18,7 +18,7 @@
   <main class="jobs" id="main-content">
     <a class="page-back" href="./index.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Home</a>
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
-      <ol class="breadcrumbs__list">
+      <ol class="breadcrumbs__list u-m-0 u-p-0">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
         <li class="breadcrumbs__item" aria-current="page" data-i18n="common.jobsCatalog">Jobs Catalog</li>
       </ol>
@@ -31,7 +31,8 @@
     <div class="jobs__layout">
       <aside class="job-filters" aria-labelledby="job-filters-title">
         <div class="job-filters__header"><h2 class="job-filters__title" id="job-filters-title" data-i18n="jobs.filters.title">Filters</h2><button class="job-filters__clear" type="reset" form="job-filters-form" data-i18n="jobs.filters.clear">Clear all</button></div>
-        <button class="job-filters__toggle" type="button" aria-controls="job-filters-form" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#filter"></use></svg><span>Filters</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#chevron"></use></svg></button>
+        <input class="job-filters__switch" type="checkbox" id="job-filters-switch" aria-controls="job-filters-form">
+        <label class="job-filters__toggle" for="job-filters-switch"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#filter"></use></svg><span>Filters</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#chevron"></use></svg></label>
 
         <form class="job-filters__form" id="job-filters-form" aria-label="Job filters" data-i18n-aria-label="jobs.filters.aria">
           <fieldset class="job-filters__group">
@@ -58,7 +59,7 @@
           </fieldset>
 
           <div class="job-filters__actions">
-            <button class="job-filters__apply" type="submit" data-i18n="jobs.filters.apply">Apply filters</button>
+            <button class="job-filters__apply" type="button" disabled data-i18n="jobs.filters.apply">Apply filters</button>
             <button class="job-filters__reset" type="reset" data-i18n="jobs.filters.clear">Clear all</button>
           </div>
         </form>
@@ -71,20 +72,18 @@
         </header>
 
         <div class="job-results__list">
-          <% for (const job of catalogJobs) { %>
+          <% for (const job of catalogJobs.slice(0, 4)) { %>
           <%- include('./src/templates/partials/job-card.ejs', { job, variant: 'catalog' }) %>
           <% } %>
         </div>
 
         <nav class="pagination" aria-label="Job listing pages" data-i18n-aria-label="jobs.pagination.aria">
           <ol class="pagination__list">
-            <li class="pagination__item pagination__item--arrow"><a href="./jobs.html" aria-label="Previous page"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg></a></li>
-            <li class="pagination__item"><span aria-current="page">1</span></li>
-            <li class="pagination__item"><span>2</span></li>
-            <li class="pagination__item"><span>3</span></li>
-            <li class="pagination__item"><span>4</span></li>
-            <li class="pagination__item"><span>5</span></li>
-            <li class="pagination__item pagination__item--arrow"><a href="./jobs.html" aria-label="Next page"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a></li>
+            <li class="pagination__item pagination__item--arrow"><button type="button" aria-label="Previous page" disabled><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg></button></li>
+            <% for (let page = 1; page <= Math.ceil(catalogJobs.length / 4); page++) { %>
+              <li class="pagination__item"><button type="button" disabled<% if (page === 1) { %> aria-current="page"<% } %>><%= page %></button></li>
+            <% } %>
+            <li class="pagination__item pagination__item--arrow"><button type="button" aria-label="Next page" disabled><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></button></li>
           </ol>
         </nav>
       </section>
@@ -92,7 +91,6 @@
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'jobs' }) %>
-  <script type="module" src="/src/js/ui.js"></script>
 </body>
 </html>
 

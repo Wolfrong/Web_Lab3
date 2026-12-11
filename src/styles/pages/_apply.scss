@@ -1,10 +1,11 @@
+@use "../abstracts/mixins" as m;
 @use "../abstracts/variables" as v;
 
 .apply {
   width: 100%;
-  height: 997px;
-  padding: 48px 0 0;
-  background: #f3f8f7;
+  min-height: 997px;
+  padding: 48px 0 48px;
+  background: v.$color-surface;
 }
 
 .apply > .breadcrumbs,
@@ -21,7 +22,7 @@
 
 .apply__title {
   font: 700 40px/48px Inter, Arial, sans-serif;
-  color: #10243e;
+  color: v.$color-text;
 }
 
 .apply__mobile-title {
@@ -40,7 +41,7 @@
 .apply-sidebar__job,
 .hiring-process {
   border: 1px solid #a4abbd;
-  background: #fff;
+  background: v.$color-background;
   box-shadow: 0 2px 18px rgb(24 25 28 / 3%);
 }
 
@@ -84,7 +85,7 @@
   width: 100%;
   padding: 0;
   margin: 0;
-  color: #10243e;
+  color: v.$color-text;
   font: 700 18px/28px Inter, Arial, sans-serif;
 }
 
@@ -106,7 +107,7 @@
 .application__label {
   display: block;
   height: 24px;
-  color: #10243e;
+  color: v.$color-text;
   font: 600 16px/24px Inter, Arial, sans-serif;
 }
 
@@ -118,17 +119,17 @@
   border: 1px solid #a4abbd;
   border-radius: 5px;
   background: white;
-  color: #10243e;
+  color: v.$color-text;
   font: 400 16px/24px Inter, Arial, sans-serif;
 }
 
 .application__input::placeholder {
-  color: #707788;
+  color: v.$color-muted;
   opacity: 1;
 }
 
 .application__input:focus {
-  outline: 2px solid #0e9488;
+  outline: 2px solid v.$color-primary;
   outline-offset: 1px;
 }
 
@@ -152,21 +153,18 @@
   position: absolute;
   top: 55px;
   left: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  @include m.flex-layout(column, center, center, null);
   width: 338px;
   height: 175px;
   border: 0;
   border-radius: 4px;
   background:
-    repeating-linear-gradient(90deg, #707788 0 8px, transparent 8px 16px) top / 100% 1px no-repeat,
-    repeating-linear-gradient(90deg, #707788 0 8px, transparent 8px 16px) bottom / 100% 1px no-repeat,
-    repeating-linear-gradient(0deg, #707788 0 8px, transparent 8px 16px) left / 1px 100% no-repeat,
-    repeating-linear-gradient(0deg, #707788 0 8px, transparent 8px 16px) right / 1px 100% no-repeat,
-    #fff;
-  color: #10243e;
+    repeating-linear-gradient(90deg, v.$color-muted 0 8px, transparent 8px 16px) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, v.$color-muted 0 8px, transparent 8px 16px) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(0deg, v.$color-muted 0 8px, transparent 8px 16px) left / 1px 100% no-repeat,
+    repeating-linear-gradient(0deg, v.$color-muted 0 8px, transparent 8px 16px) right / 1px 100% no-repeat,
+    v.$color-background;
+  color: v.$color-text;
   text-align: center;
   cursor: pointer;
 }
@@ -187,7 +185,7 @@
 }
 
 .application__browse-text {
-  color: #0e9488;
+  color: v.$color-primary;
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 600 !important;
@@ -205,13 +203,13 @@
   border: 1px solid #092c4c;
   border-radius: 5px;
   background: #092c4c;
-  color: #fff;
+  color: v.$color-background;
   font: 600 16px/24px Inter, Arial, sans-serif;
   cursor: pointer;
 }
 
 .application__browse:hover {
-  background: #10243e;
+  background: v.$color-text;
 }
 
 .application__file,
@@ -229,13 +227,11 @@
 }
 
 .application__consent-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @include m.flex-center(12px);
   width: max-content;
   max-width: 100%;
   height: 24px;
-  color: #10243e;
+  color: v.$color-text;
   font: 400 16px/24px Inter, Arial, sans-serif;
 }
 
@@ -244,7 +240,7 @@
   height: 20px;
   flex: 0 0 20px;
   margin: 0;
-  accent-color: #0e9488;
+  accent-color: v.$color-primary;
 }
 
 .application__submit {
@@ -255,10 +251,10 @@
   height: 44px;
   margin-top: 16px;
   padding: 0 12px;
-  border: 1px solid #087d73;
+  border: 1px solid v.$color-banner;
   border-radius: 5px;
-  background: #087d73;
-  color: #fff;
+  background: v.$color-banner;
+  color: v.$color-background;
   font: 600 16px/24px Inter, Arial, sans-serif;
 }
 
@@ -270,22 +266,24 @@
 }
 
 .apply-sidebar__job {
-  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-content: start;
+  column-gap: v.$space-5;
   width: 364px;
-  height: 144px;
-  padding: 24px;
-  border-radius: 8px;
+  min-height: 144px;
+  padding: v.$space-5;
+  border-radius: v.$radius-md;
 }
 
 .apply-sidebar__logo {
-  position: absolute;
-  top: 24px;
-  left: 24px;
+  grid-column: 1;
+  grid-row: 1 / 4;
   display: grid;
   place-items: center;
   width: 56px;
   height: 56px;
-  background: #0e9488;
+  background: v.$color-primary;
   border-radius: 5px;
 }
 
@@ -299,26 +297,26 @@
 .apply-sidebar__job-title,
 .apply-sidebar__company,
 .apply-sidebar__skills {
-  margin-left: 80px;
+  grid-column: 2;
+  min-width: 0;
 }
 
 .apply-sidebar__job-title {
-  width: 236px;
-  color: #10243e;
+  overflow-wrap: anywhere;
+  color: v.$color-text;
   font: 700 18px/28px Inter, Arial, sans-serif;
 }
 
 .apply-sidebar__company {
   margin-top: 8px;
-  color: #0e9488;
-  font: 600 14px/20px Inter, Arial, sans-serif;
+  color: v.$color-muted;
+  font: 400 14px/20px Inter, Arial, sans-serif;
 }
 
 .apply-sidebar__skills {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 16px;
-  height: 24px;
+  flex-wrap: wrap;
+  gap: v.$space-2 v.$space-4;
   margin-top: 16px;
   margin-bottom: 0;
   padding: 0;
@@ -342,8 +340,8 @@
 
 .hiring-process {
   width: 364px;
-  height: 325px;
-  padding: 24px;
+  min-height: 325px;
+  padding: v.$space-5;
   border-radius: 10px;
 }
 
@@ -353,7 +351,7 @@
 
 .hiring-process__description {
   margin-top: 10px;
-  color: #707788;
+  color: v.$color-muted;
   font: 400 14px/20px Inter, Arial, sans-serif;
 }
 
@@ -361,8 +359,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin: 33px 0 0;
-  padding: 0;
+  margin: v.$space-4 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid #a4abbd;
   list-style: none;
   counter-reset: hiring;
 }
@@ -390,8 +389,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #ff6b4a;
-  color: #fff;
+  background: v.$color-accent;
+  color: v.$color-background;
   font: 700 16px/24px Inter, Arial, sans-serif;
   content: counter(hiring);
 }
@@ -401,17 +400,17 @@
 }
 
 .hiring-process__step h3 {
-  color: #10243e;
+  color: v.$color-text;
   font: 700 16px/24px Inter, Arial, sans-serif;
 }
 
 .hiring-process__step p {
   margin-top: 0;
-  color: #707788;
+  color: v.$color-muted;
   font: 400 14px/20px Inter, Arial, sans-serif;
 }
 
-@media (min-width: 768px) and (max-width: 1279px) {
+@include m.respond(tablet) {
   .apply {
     height: auto;
     min-height: 997px;
@@ -419,7 +418,7 @@
   }
 
   .apply__layout {
-    grid-template-columns: minmax(0, 1fr) minmax(250px, 34%);
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 34%);
     gap: 16px;
   }
 
@@ -457,10 +456,7 @@
   }
 
   .apply-sidebar__skills {
-    flex-wrap: wrap;
-    width: calc(100% - 80px);
-    height: auto;
-    gap: 6px;
+    gap: v.$space-2;
   }
 
   .hiring-process {
@@ -469,7 +465,22 @@
   }
 }
 
-@media (max-width: 767px) {
+// Keep the form and summary readable on compact tablets.
+@media (min-width: v.$breakpoint-tablet) and (max-width: 1023px) {
+  .apply__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .apply-sidebar {
+    display: contents;
+  }
+
+  .apply-sidebar__job { order: 0; }
+  .application { order: 1; }
+  .hiring-process { order: 2; }
+}
+
+@include m.respond(below-tablet) {
   .apply {
     height: 1630px;
     padding: 32px 16px 0;
@@ -485,7 +496,7 @@
     padding: 0;
     gap: 4px;
     border: 0;
-    color: #0e9488;
+    color: v.$color-primary;
     font: 400 14px/20px Inter, Arial, sans-serif;
     white-space: nowrap;
   }
@@ -508,7 +519,7 @@
 
   .apply__mobile-title {
     display: block;
-    color: #10243e;
+    color: v.$color-text;
     font: 700 40px/48px Inter, Arial, sans-serif;
     white-space: nowrap;
   }
@@ -528,25 +539,17 @@
   .apply-sidebar__job {
     order: 0;
     width: 100%;
-    height: 156px;
-    padding: 16px;
+    min-height: 156px;
+    grid-template-columns: 60px minmax(0, 1fr);
+    padding: v.$space-4;
   }
 
   .apply-sidebar__logo {
-    top: 16px;
-    left: 16px;
     width: 60px;
     height: 60px;
   }
 
-  .apply-sidebar__job-title,
-  .apply-sidebar__company,
-  .apply-sidebar__skills {
-    margin-left: 84px;
-  }
-
   .apply-sidebar__job-title {
-    width: calc(100% - 84px);
     font: 700 18px/28px Inter, Arial, sans-serif;
   }
 
@@ -642,7 +645,6 @@
 
   .hiring-process__list {
     gap: 16px;
-    margin-top: 32px;
   }
 
   .hiring-process__step {
@@ -694,5 +696,61 @@
 
   .apply-sidebar__skills {
     gap: 5px;
+  }
+}
+
+@media print {
+  .apply-sidebar__job { display: block; }
+}
+
+@mixin responsive-mobile {
+  .apply {
+    height: auto;
+    min-height: 1630px;
+    padding-bottom: 32px;
+  }
+
+  .apply .application,
+  .apply .application__group,
+  .apply .application__field,
+  .apply .application__upload,
+  .apply .application__consent,
+  .apply .application__consent-label,
+  .apply .hiring-process,
+  .apply .apply-sidebar__job {
+    height: auto;
+  }
+
+  .apply .application {
+    min-height: 924px;
+  }
+
+  .apply .application__field {
+    min-height: 87px;
+  }
+
+  .apply .application__group {
+    min-height: 456px;
+  }
+
+  .apply .application__upload {
+    min-height: 294px;
+  }
+
+  .apply .application__consent,
+  .apply .application__consent-label {
+    min-height: 48px;
+  }
+
+  .apply .hiring-process {
+    min-height: 338px;
+  }
+
+  .apply .apply-sidebar__job {
+    min-height: 156px;
+  }
+
+  .apply .application__upload-interface {
+    max-width: 100%;
   }
 }

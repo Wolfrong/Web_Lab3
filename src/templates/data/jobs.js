@@ -138,6 +138,7 @@ export const catalogJobs = [
     "company": "BrightStack",
     "title": "Frontend Developer",
     "href": null,
+    "stack": ["React", "JavaScript", "CSS"],
     "tags": [
       "Remote",
       "Full-time",
@@ -151,6 +152,7 @@ export const catalogJobs = [
     "company": "TestPilot",
     "title": "QA Engineer",
     "href": null,
+    "stack": ["Postman", "Playwright", "Jira"],
     "tags": [
       "Remote",
       "Full-time",
@@ -164,6 +166,7 @@ export const catalogJobs = [
     "company": "PixelNest",
     "title": "Product Designer",
     "href": null,
+    "stack": ["Figma", "Prototyping", "UI/UX"],
     "tags": [
       "Remote",
       "Contract",
@@ -177,6 +180,7 @@ export const catalogJobs = [
     "company": "CloudSprout",
     "title": "Backend Developer",
     "href": null,
+    "stack": ["Python", "FastAPI", "PostgreSQL"],
     "tags": [
       "Remote",
       "Full-time",
