@@ -21,7 +21,7 @@
 }
 
 .apply__title {
-  font: 700 40px/48px Inter, Arial, sans-serif;
+  @include m.font(700, 40px, 48px);
   color: v.$color-text;
 }
 
@@ -40,7 +40,7 @@
 .application,
 .apply-sidebar__job,
 .hiring-process {
-  border: 1px solid #a4abbd;
+  border: 1px solid v.$color-border-strong;
   background: v.$color-background;
   box-shadow: 0 2px 18px rgb(24 25 28 / 3%);
 }
@@ -86,7 +86,7 @@
   padding: 0;
   margin: 0;
   color: v.$color-text;
-  font: 700 18px/28px Inter, Arial, sans-serif;
+  @include m.font(700, 18px, 28px);
 }
 
 .application__group > .application__legend {
@@ -108,7 +108,7 @@
   display: block;
   height: 24px;
   color: v.$color-text;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .application__input {
@@ -116,11 +116,11 @@
   height: 55px;
   flex: 0 0 55px;
   padding: 0 24px;
-  border: 1px solid #a4abbd;
+  border: 1px solid v.$color-border-strong;
   border-radius: 5px;
   background: white;
   color: v.$color-text;
-  font: 400 16px/24px Inter, Arial, sans-serif;
+  @include m.font(400, 16px, 24px);
 }
 
 .application__input::placeholder {
@@ -177,11 +177,11 @@
 }
 
 .application__dropzone strong {
-  font: 500 14px/20px Inter, Arial, sans-serif;
+  @include m.font(500, 14px, 20px);
 }
 
 .application__dropzone span {
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .application__browse-text {
@@ -200,11 +200,11 @@
   justify-content: center;
   width: 338px;
   height: 55px;
-  border: 1px solid #092c4c;
+  border: 1px solid v.$color-navy;
   border-radius: 5px;
-  background: #092c4c;
+  background: v.$color-navy;
   color: v.$color-background;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
   cursor: pointer;
 }
 
@@ -232,7 +232,7 @@
   max-width: 100%;
   height: 24px;
   color: v.$color-text;
-  font: 400 16px/24px Inter, Arial, sans-serif;
+  @include m.font(400, 16px, 24px);
 }
 
 .application__consent-label input {
@@ -244,9 +244,7 @@
 }
 
 .application__submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include m.inline-flex-center;
   width: 245px;
   height: 44px;
   margin-top: 16px;
@@ -255,7 +253,7 @@
   border-radius: 5px;
   background: v.$color-banner;
   color: v.$color-background;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .apply-sidebar {
@@ -304,13 +302,13 @@
 .apply-sidebar__job-title {
   overflow-wrap: anywhere;
   color: v.$color-text;
-  font: 700 18px/28px Inter, Arial, sans-serif;
+  @include m.font(700, 18px, 28px);
 }
 
 .apply-sidebar__company {
   margin-top: 8px;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .apply-sidebar__skills {
@@ -329,9 +327,9 @@
   height: 24px;
   padding: 0 8px;
   border-radius: 3px;
-  background: #fff1ed;
-  color: #d34026;
-  font: 500 12px/16px Inter, Arial, sans-serif;
+  background: v.$color-accent-surface;
+  color: v.$color-accent-dark;
+  @include m.font(500, 12px, 16px);
 }
 
 .apply-sidebar__back {
@@ -346,13 +344,13 @@
 }
 
 .hiring-process__title {
-  font: 700 18px/28px Inter, Arial, sans-serif;
+  @include m.font(700, 18px, 28px);
 }
 
 .hiring-process__description {
   margin-top: 10px;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .hiring-process__list {
@@ -361,7 +359,7 @@
   gap: 16px;
   margin: v.$space-4 0 0;
   padding: 20px 0 0;
-  border-top: 1px solid #a4abbd;
+  border-top: 1px solid v.$color-border-strong;
   list-style: none;
   counter-reset: hiring;
 }
@@ -391,7 +389,7 @@
   border-radius: 50%;
   background: v.$color-accent;
   color: v.$color-background;
-  font: 700 16px/24px Inter, Arial, sans-serif;
+  @include m.font(700, 16px, 24px);
   content: counter(hiring);
 }
 
@@ -401,13 +399,13 @@
 
 .hiring-process__step h3 {
   color: v.$color-text;
-  font: 700 16px/24px Inter, Arial, sans-serif;
+  @include m.font(700, 16px, 24px);
 }
 
 .hiring-process__step p {
   margin-top: 0;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 @include m.respond(tablet) {
@@ -466,7 +464,7 @@
 }
 
 // Keep the form and summary readable on compact tablets.
-@media (min-width: v.$breakpoint-tablet) and (max-width: 1023px) {
+@include m.respond(tablet-compact) {
   .apply__layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -497,7 +495,7 @@
     gap: 4px;
     border: 0;
     color: v.$color-primary;
-    font: 400 14px/20px Inter, Arial, sans-serif;
+    @include m.font(400, 14px, 20px);
     white-space: nowrap;
   }
 
@@ -520,7 +518,7 @@
   .apply__mobile-title {
     display: block;
     color: v.$color-text;
-    font: 700 40px/48px Inter, Arial, sans-serif;
+    @include m.font(700, 40px, 48px);
     white-space: nowrap;
   }
 
@@ -550,7 +548,7 @@
   }
 
   .apply-sidebar__job-title {
-    font: 700 18px/28px Inter, Arial, sans-serif;
+    @include m.font(700, 18px, 28px);
   }
 
   .apply-sidebar__company {
@@ -675,7 +673,7 @@
   }
 }
 
-@media (max-width: 359px) {
+@include m.respond(small-mobile) {
   .apply__mobile-title {
     font-size: 35px;
   }
@@ -703,7 +701,7 @@
   .apply-sidebar__job { display: block; }
 }
 
-@mixin responsive-mobile {
+@include m.respond(below-tablet) {
   .apply {
     height: auto;
     min-height: 1630px;

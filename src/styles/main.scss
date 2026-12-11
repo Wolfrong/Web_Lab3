@@ -1,6 +1,10 @@
+// Entry point: 7-1 architecture.
+// abstracts -> base -> layout -> components -> pages -> themes -> vendors -> motion/print
 @use "abstracts/variables";
 @use "abstracts/functions";
-@use "abstracts/mixins" as m;
+@use "abstracts/mixins";
+
+@use "vendors/index" as vendors;
 @use "base/reset";
 @use "base/typography";
 @use "base/utilities";
@@ -13,26 +17,5 @@
 @use "pages/job-details";
 @use "pages/apply";
 @use "themes/index" as themes;
-@use "vendors/index" as vendors;
 @use "base/animations";
-@use "base/print" as print;
-
-
-@include m.respond(tablet) {
-  @include home.responsive-tablet;
-}
-@media (min-width: 768px) and (max-width: 899px) {
-  @include home.responsive-compact-tablet;
-}
-@include m.respond(below-tablet) {
-  @include home.responsive-mobile;
-  @include jobs.responsive-mobile;
-  @include apply.responsive-mobile;
-  @include job-details.responsive-mobile;
-}
-@media (max-width: 359px) {
-  @include home.responsive-small-mobile;
-  @include job-details.responsive-small-mobile;
-}
-
-@include print.styles;
+@use "base/print";

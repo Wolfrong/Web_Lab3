@@ -1,3 +1,4 @@
+@use "../abstracts/mixins" as m;
 @use "../abstracts/variables" as v;
 
 .skip-link {
@@ -6,7 +7,7 @@
   left: 16px;
   z-index: 100;
   background: v.$color-primary;
-  color: #fff;
+  color: v.$color-white;
   padding: 8px 12px;
 }
 
@@ -23,9 +24,7 @@
 }
 
 .section-heading__link,.section-heading__link-mobile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include m.inline-flex-center;
   gap: 12px;
   width: 147px;
   height: 48px;
@@ -44,16 +43,14 @@
 }
 
 .hero__button,.job-banner__link,.job-detail__apply,.job-overview__apply,.apply-sidebar__back,.application__submit,.job-details__bottom-apply {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include m.inline-flex-center;
   height: 44px;
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid v.$color-primary;
   border-radius: 5px;
   background: v.$color-primary;
-  color: #fff;
+  color: v.$color-white;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -72,15 +69,15 @@
 
 .section-heading__title {
   color: v.$color-text;
-  font: 700 40px/48px Inter, Arial, sans-serif;
+  @include m.font(700, 40px, 48px);
 }
 
 .section-heading__link {
   padding: 0 16px;
-  border: 1px solid #79cfc6;
+  border: 1px solid v.$color-primary-light;
   border-radius: 4px;
-  font: 600 16px/24px Inter, Arial, sans-serif;
-  color: #087d73;
+  @include m.font(600, 16px, 24px);
+  color: v.$color-banner;
 }
 
 .section-heading__link .ui-icon {
@@ -93,7 +90,7 @@
   text-decoration: none;
 }
 
-@media (max-width: 767px) {
+@include m.respond(below-tablet) {
   .section-heading {
     height: auto;
     min-height: 40px;
@@ -115,11 +112,11 @@
     height: 48px;
     margin: 16px auto 0;
     padding: 0 12px;
-    border: 1px solid #79cfc6;
+    border: 1px solid v.$color-primary-light;
     border-radius: 4px;
-    color: #087d73;
-    background: #fff;
-    font: 600 14px/20px Inter, Arial, sans-serif;
+    color: v.$color-banner;
+    background: v.$color-white;
+    @include m.font(600, 14px, 20px);
   }
 
 }

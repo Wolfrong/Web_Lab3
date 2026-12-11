@@ -1,158 +1,157 @@
-@mixin styles {
-  @media print {
-    @page { margin: 15mm; }
+@use "../abstracts/variables" as v;
+@media print {
+  @page { margin: 15mm; }
 
-    html, body {
-      min-width: 0;
-      background: #fff;
-      color: #000;
-    }
-
-    body { font-size: 11pt; }
-
-    *, *::before, *::after {
-      box-shadow: none !important;
-      text-shadow: none !important;
-      animation: none !important;
-      transition: none !important;
-    }
-
-    a { color: #000; text-decoration: underline; }
-
-    .skip-link,
-    .site-header,
-    .site-footer,
-    .page-back,
-    .hero__search,
-    .hero__picture,
-    .section-heading__link,
-    .section-heading__link-mobile,
-    .job-banner,
-    .job-filters,
-    .pagination,
-    .job-results__header,
-    .job-results__chips,
-    .job-card__save,
-    .job-card__buttons,
-    .job-detail__actions,
-    .job-overview__actions,
-    .job-details__bottom-apply,
-    .job-details__mobile-title,
-    .apply__mobile-title,
-    .apply-sidebar__back,
-    .apply-sidebar__logo,
-    .application__submit,
-    .application__upload-interface,
-    .application__file {
-      display: none !important;
-    }
-
-    .home, .jobs, .job-details, .apply,
-    .hero, .categories, .latest-jobs, .startups,
-    .jobs__header, .jobs__layout, .job-results, .job-results__list,
-    .job-detail__header, .job-details__layout, .job-detail, .job-overview,
-    .apply__header, .apply__layout, .application, .apply-sidebar,
-    .apply-sidebar__job, .hiring-process {
-      position: static !important;
-      width: 100% !important;
-      max-width: none !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #fff !important;
-      overflow: visible !important;
-    }
-
-    .hero, .categories, .latest-jobs, .startups,
-    .jobs__layout, .job-details__layout, .apply__layout {
-      display: block !important;
-      margin-top: 12pt !important;
-    }
-
-    .hero__content, .hero__title, .hero__description,
-    .job-detail__summary, .job-detail__title, .job-detail__company,
-    .job-detail__status-row, .job-detail__skills, .job-detail__posted,
-    .job-detail__section, .job-overview__details {
-      position: static !important;
-      width: auto !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-width: none !important;
-      white-space: normal !important;
-    }
-
-    .hero__title, .hero__description { margin-bottom: 8pt; }
-    .section-heading { height: auto; }
-    .section-heading__title { white-space: normal !important; overflow: visible !important; }
-
-    .categories__list, .latest-jobs__list, .startups__list {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8pt !important;
-      width: 100% !important;
-      max-width: none !important;
-    }
-
-    .categories__item, .startups__item,
-    .latest-jobs .job-card, .job-results .job-card {
-      width: 100% !important;
-      height: auto !important;
-      min-height: 0 !important;
-      flex-basis: auto !important;
-      padding: 10pt !important;
-      border: 1px solid #bbb !important;
-      background: #fff !important;
-      break-inside: avoid;
-    }
-
-    .categories__item:not([hidden]), .startups__item:not([hidden]) { display: grid !important; }
-    .latest-jobs .job-card:not([hidden]), .job-results .job-card:not([hidden]) { display: block !important; }
-    .job-results__list { gap: 8pt !important; }
-    .job-results .job-card__logo { display: none !important; }
-    .job-results .job-card__content, .job-results .job-card__aside,
-    .job-results .job-card__salary, .job-results .job-card__posted,
-    .job-results .job-card__tags {
-      position: static !important;
-      width: auto !important;
-      height: auto !important;
-      min-width: 0 !important;
-      min-height: 0 !important;
-      margin: 0 0 4pt !important;
-      white-space: normal !important;
-    }
-    .job-results .job-card__title, .job-results .job-card__company { white-space: normal !important; }
-
-    .job-detail__header { display: flex !important; gap: 12pt !important; padding: 10pt !important; }
-    .job-detail__brand-icon { display: none !important; }
-    .job-detail__summary { display: block !important; }
-    .job-detail__status-row { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 8pt !important; }
-    .job-detail__posted, .job-detail__meta { flex: 0 1 auto !important; width: auto !important; }
-    .job-detail__skills { margin-top: 8pt !important; }
-    .job-detail { display: block !important; border: 0 !important; }
-    .job-detail__section { margin-bottom: 12pt !important; }
-    .job-overview { border: 1px solid #bbb !important; padding: 10pt !important; break-inside: avoid; }
-    .job-overview__details { margin-top: 18pt !important; grid-template-rows: auto !important; }
-
-    .apply__title { display: block !important; }
-    .apply-sidebar__job-title, .apply-sidebar__company, .apply-sidebar__skills { margin-left: 0 !important; width: auto !important; }
-    .apply-sidebar__skills { flex-wrap: wrap; height: auto !important; }
-    .application, .application__group, .application__upload,
-    .application__fields, .application__field,
-    .apply-sidebar__job, .hiring-process, .hiring-process__list {
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-    }
-    .application__fields { grid-template-rows: auto !important; }
-    .application__field { margin-bottom: 8pt !important; }
-    .application__notice { position: static !important; }
-    .application { padding: 10pt !important; }
-    .apply-sidebar { display: block !important; margin-top: 12pt !important; }
-    .apply-sidebar__job, .hiring-process { padding: 10pt !important; margin-top: 8pt !important; break-inside: avoid; }
-
-    h1, h2, h3 { break-after: avoid; }
-    .application__field, .hiring-process__step { break-inside: avoid; }
+  html, body {
+    min-width: 0;
+    background: v.$color-white;
+    color: v.$color-black;
   }
+
+  body { font-size: 11pt; }
+
+  *, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  a { color: v.$color-black; text-decoration: underline; }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .page-back,
+  .hero__search,
+  .hero__picture,
+  .section-heading__link,
+  .section-heading__link-mobile,
+  .job-banner,
+  .job-filters,
+  .pagination,
+  .job-results__header,
+  .job-results__chips,
+  .job-card__save,
+  .job-card__buttons,
+  .job-detail__actions,
+  .job-overview__actions,
+  .job-details__bottom-apply,
+  .job-details__mobile-title,
+  .apply__mobile-title,
+  .apply-sidebar__back,
+  .apply-sidebar__logo,
+  .application__submit,
+  .application__upload-interface,
+  .application__file {
+    display: none !important;
+  }
+
+  .home, .jobs, .job-details, .apply,
+  .hero, .categories, .latest-jobs, .startups,
+  .jobs__header, .jobs__layout, .job-results, .job-results__list,
+  .job-detail__header, .job-details__layout, .job-detail, .job-overview,
+  .apply__header, .apply__layout, .application, .apply-sidebar,
+  .apply-sidebar__job, .hiring-process {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: v.$color-white !important;
+    overflow: visible !important;
+  }
+
+  .hero, .categories, .latest-jobs, .startups,
+  .jobs__layout, .job-details__layout, .apply__layout {
+    display: block !important;
+    margin-top: 12pt !important;
+  }
+
+  .hero__content, .hero__title, .hero__description,
+  .job-detail__summary, .job-detail__title, .job-detail__company,
+  .job-detail__status-row, .job-detail__skills, .job-detail__posted,
+  .job-detail__section, .job-overview__details {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    white-space: normal !important;
+  }
+
+  .hero__title, .hero__description { margin-bottom: 8pt; }
+  .section-heading { height: auto; }
+  .section-heading__title { white-space: normal !important; overflow: visible !important; }
+
+  .categories__list, .latest-jobs__list, .startups__list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8pt !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .categories__item, .startups__item,
+  .latest-jobs .job-card, .job-results .job-card {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex-basis: auto !important;
+    padding: 10pt !important;
+    border: 1px solid #bbb !important;
+    background: v.$color-white !important;
+    break-inside: avoid;
+  }
+
+  .categories__item:not([hidden]), .startups__item:not([hidden]) { display: grid !important; }
+  .latest-jobs .job-card:not([hidden]), .job-results .job-card:not([hidden]) { display: block !important; }
+  .job-results__list { gap: 8pt !important; }
+  .job-results .job-card__logo { display: none !important; }
+  .job-results .job-card__content, .job-results .job-card__aside,
+  .job-results .job-card__salary, .job-results .job-card__posted,
+  .job-results .job-card__tags {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 0 4pt !important;
+    white-space: normal !important;
+  }
+  .job-results .job-card__title, .job-results .job-card__company { white-space: normal !important; }
+
+  .job-detail__header { display: flex !important; gap: 12pt !important; padding: 10pt !important; }
+  .job-detail__brand-icon { display: none !important; }
+  .job-detail__summary { display: block !important; }
+  .job-detail__status-row { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 8pt !important; }
+  .job-detail__posted, .job-detail__meta { flex: 0 1 auto !important; width: auto !important; }
+  .job-detail__skills { margin-top: 8pt !important; }
+  .job-detail { display: block !important; border: 0 !important; }
+  .job-detail__section { margin-bottom: 12pt !important; }
+  .job-overview { border: 1px solid #bbb !important; padding: 10pt !important; break-inside: avoid; }
+  .job-overview__details { margin-top: 18pt !important; grid-template-rows: auto !important; }
+
+  .apply__title { display: block !important; }
+  .apply-sidebar__job-title, .apply-sidebar__company, .apply-sidebar__skills { margin-left: 0 !important; width: auto !important; }
+  .apply-sidebar__skills { flex-wrap: wrap; height: auto !important; }
+  .application, .application__group, .application__upload,
+  .application__fields, .application__field,
+  .apply-sidebar__job, .hiring-process, .hiring-process__list {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  .application__fields { grid-template-rows: auto !important; }
+  .application__field { margin-bottom: 8pt !important; }
+  .application__notice { position: static !important; }
+  .application { padding: 10pt !important; }
+  .apply-sidebar { display: block !important; margin-top: 12pt !important; }
+  .apply-sidebar__job, .hiring-process { padding: 10pt !important; margin-top: 8pt !important; break-inside: avoid; }
+
+  h1, h2, h3 { break-after: avoid; }
+  .application__field, .hiring-process__step { break-inside: avoid; }
 }
