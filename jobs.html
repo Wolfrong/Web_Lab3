@@ -36,16 +36,19 @@
         <form class="job-filters__form" id="job-filters-form" aria-label="Job filters" data-i18n-aria-label="jobs.filters.aria">
           <fieldset class="job-filters__group">
             <legend class="job-filters__legend" data-i18n="jobs.filters.category">Category</legend>
-            <label class="job-filters__option"><input type="checkbox" name="category" value="frontend"> <span data-i18n="jobs.filters.values.frontend">Frontend</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="category" value="backend"> <span data-i18n="jobs.filters.values.backend">Backend</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="category" value="data-ai"> <span data-i18n="jobs.filters.values.dataAi">Data &amp; AI</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="category" value="design"> <span data-i18n="jobs.filters.values.design">Design</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="category" value="devops"> <span data-i18n="jobs.filters.values.devops">DevOps</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="design"> <span>Design</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="programming"> <span>Programming</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="marketing"> <span>Marketing</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="animation"> <span>Animation</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="music-audio"> <span>Music &amp; Audio</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="finance"> <span>Finance</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="social"> <span>Social</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="category" value="data-science"> <span>Data Science</span></label>
           </fieldset>
 
           <fieldset class="job-filters__group">
             <legend class="job-filters__legend" data-i18n="jobs.filters.workType">Work type</legend>
-            <label class="job-filters__option"><input type="checkbox" name="workType" value="remote" checked> <span data-i18n="jobs.filters.values.remote">Remote</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="workType" value="remote"> <span data-i18n="jobs.filters.values.remote">Remote</span></label>
             <label class="job-filters__option"><input type="checkbox" name="workType" value="hybrid"> <span data-i18n="jobs.filters.values.hybrid">Hybrid</span></label>
             <label class="job-filters__option"><input type="checkbox" name="workType" value="on-site"> <span data-i18n="jobs.filters.values.onsite">On-site</span></label>
           </fieldset>
@@ -65,34 +68,24 @@
       </aside>
 
       <section class="job-results" id="job-results" aria-labelledby="job-results-title">
-        <div class="job-results__chips" aria-label="Selected filters"><span>Remote <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#close"></use></svg></span></div>
+        <div class="job-results__chips" aria-label="Selected filters"></div>
         <header class="job-results__header">
           <h2 class="job-results__title" id="job-results-title" data-i18n="jobs.results.title">Available jobs</h2>
         </header>
 
+        <div class="job-results__toolbar"><label class="job-results__search-label" for="jobs-search">Search <input id="jobs-search" type="search" name="search" placeholder="Search jobs" autocomplete="off" aria-label="Search jobs by title, company, location or skill" maxlength="100"></label><label for="jobs-sort">Sort <select id="jobs-sort"><option value="newest">Newest</option><option value="salary-high">Highest salary</option><option value="salary-low">Lowest salary</option><option value="title">Job title</option></select></label></div>
+        <p class="job-results__status" id="jobs-status" role="status" aria-live="polite">Loading jobs...</p>
         <div class="job-results__list">
-          <% for (const job of catalogJobs) { %>
-          <%- include('./src/templates/partials/job-card.ejs', { job, variant: 'catalog' }) %>
-          <% } %>
+
         </div>
 
-        <nav class="pagination" aria-label="Job listing pages" data-i18n-aria-label="jobs.pagination.aria">
-          <ol class="pagination__list">
-            <li class="pagination__item pagination__item--arrow"><a href="./jobs.html" aria-label="Previous page"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg></a></li>
-            <li class="pagination__item"><span aria-current="page">1</span></li>
-            <li class="pagination__item"><span>2</span></li>
-            <li class="pagination__item"><span>3</span></li>
-            <li class="pagination__item"><span>4</span></li>
-            <li class="pagination__item"><span>5</span></li>
-            <li class="pagination__item pagination__item--arrow"><a href="./jobs.html" aria-label="Next page"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a></li>
-          </ol>
-        </nav>
+        <nav class="pagination" aria-label="Job listing pages"></nav>
       </section>
     </div>
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'jobs' }) %>
-  <script type="module" src="/src/js/ui.js"></script>
+  <script type="module" src="/src/js/pages-jobs.js"></script>
 </body>
 </html>
 

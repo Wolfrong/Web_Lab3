@@ -41,25 +41,25 @@
             <div class="application__fields">
             <div class="application__field">
               <label class="application__label" for="candidate-name" data-i18n="apply.form.fullName">Full name</label>
-              <input class="application__input" id="candidate-name" name="name" type="text"
+              <input class="application__input" id="candidate-name" name="name" type="text" minlength="2" maxlength="80"
                      autocomplete="name" placeholder="Alex Morgan" required>
             </div>
 
             <div class="application__field">
               <label class="application__label" for="candidate-email" data-i18n="apply.form.email">Email</label>
-              <input class="application__input" id="candidate-email" name="email" type="email"
+              <input class="application__input" id="candidate-email" name="email" type="email" maxlength="120"
                      autocomplete="email" placeholder="alex@example.com" required>
             </div>
 
             <div class="application__field">
               <label class="application__label" for="candidate-phone" data-i18n="apply.form.phone">Phone</label>
-              <input class="application__input" id="candidate-phone" name="phone" type="tel"
+              <input class="application__input" id="candidate-phone" name="phone" type="tel" pattern="[+0-9 ()-]{7,20}" maxlength="20"
                      autocomplete="tel" placeholder="+1 555 010 1234" required>
             </div>
 
             <div class="application__field">
               <label class="application__label" for="candidate-linkedin" data-i18n="apply.form.linkedin">LinkedIn profile link</label>
-              <input class="application__input" id="candidate-linkedin" name="linkedin" type="url"
+              <input class="application__input" id="candidate-linkedin" name="linkedin" type="url" maxlength="200"
                      placeholder="linkedin.com/in/alexmorgan">
             </div>
             </div>
@@ -82,9 +82,9 @@
           </div>
 
           <p class="application__notice" id="application-notice" data-i18n="apply.form.notice">
-            Applications cannot be submitted in this HTML prototype.
+            Your application will be saved to the local demo API. Only the CV file name is stored.
           </p>
-          <button class="application__submit" type="submit" disabled data-i18n="apply.form.submit">Submit my application</button>
+          <button class="application__submit" type="submit" data-i18n="apply.form.submit">Submit my application</button>
         </form>
       </section>
 
@@ -123,6 +123,7 @@
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'apply' }) %>
+  <script type="module" src="/src/js/pages-apply.js"></script>
 </body>
 </html>
 

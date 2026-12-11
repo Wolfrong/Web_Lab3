@@ -484,49 +484,1043 @@
   "t9_jobs": [
     {
       "id": 1,
-      "title": "Frontend Developer",
       "companyId": 1,
+      "title": "Senior Frontend Engineer",
+      "company": "FlowForge",
       "location": "Remote",
-      "salary": 3000,
-      "tags": [
-        "react",
-        "css"
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "senior",
+      "category": "frontend",
+      "salary": "$75,000–$95,000",
+      "stack": [
+        "React",
+        "TypeScript",
+        "OpenGL"
       ],
-      "date": "2025-08-29"
+      "date": "2026-11-14",
+      "liked": false,
+      "likes": 22,
+      "description": "FlowForge builds developer tools for cloud teams. We are looking for a senior frontend engineer to lead our web application and shape features used by engineering teams every day. You will partner with product and design from planning to release.",
+      "responsibilities": [
+        "Build and maintain the main React application",
+        "Review code and mentor mid-level engineers",
+        "Improve performance, accessibility and reliability",
+        "Work closely with designers on new features"
+      ],
+      "requirements": [
+        "5+ years of frontend development experience",
+        "Strong React and TypeScript knowledge",
+        "Experience integrating REST or GraphQL APIs",
+        "Clear written communication in English"
+      ],
+      "niceToHave": [
+        "Experience with design systems",
+        "Testing with Cypress or Playwright"
+      ],
+      "benefits": [
+        "Equity options",
+        "Flexible hours",
+        "30 days off",
+        "Learning budget"
+      ],
+      "applicants": 18,
+      "savedCount": 0
     },
     {
       "id": 2,
-      "title": "Backend Engineer",
       "companyId": 2,
-      "location": "Hybrid",
-      "salary": 3500,
-      "tags": [
-        "node",
-        "db"
+      "title": "Frontend Developer",
+      "company": "BrightStack",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "middle",
+      "category": "frontend",
+      "salary": "$55,000–$75,000",
+      "stack": [
+        "React",
+        "JavaScript",
+        "CSS"
       ],
-      "date": "2025-08-30"
+      "date": "2026-11-16",
+      "liked": false,
+      "likes": 20,
+      "description": "BrightStack creates modern web products for growing businesses. As a frontend developer, you will turn product designs into accessible interfaces and collaborate with engineers to deliver reliable user experiences.",
+      "responsibilities": [
+        "Implement responsive interfaces using React",
+        "Build reusable components and maintain UI consistency",
+        "Connect frontend features to backend APIs",
+        "Fix usability issues and improve page performance"
+      ],
+      "requirements": [
+        "2+ years of professional JavaScript development",
+        "Practical experience with React, HTML and CSS",
+        "Understanding of Git and API integration",
+        "Ability to work independently with designers"
+      ],
+      "niceToHave": [
+        "Experience writing frontend tests",
+        "Familiarity with accessibility guidelines"
+      ],
+      "benefits": [
+        "Flexible schedule",
+        "Remote equipment budget",
+        "Learning budget",
+        "Paid time off"
+      ],
+      "applicants": 24,
+      "savedCount": 0
+    },
+    {
+      "id": 3,
+      "companyId": 3,
+      "title": "QA Engineer",
+      "company": "TestPilot",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "junior",
+      "category": "other",
+      "salary": "$30,000–$42,000",
+      "stack": [
+        "Postman",
+        "Playwright",
+        "Jira"
+      ],
+      "date": "2026-12-06",
+      "liked": false,
+      "likes": 18,
+      "description": "TestPilot develops tools that help teams release dependable software. As a junior QA engineer, you will verify new features, document defects and support automation across our web products.",
+      "responsibilities": [
+        "Execute functional and regression test cases",
+        "Create clear bug reports with reproduction steps",
+        "Maintain API checks in Postman",
+        "Contribute automated browser tests with Playwright"
+      ],
+      "requirements": [
+        "Understanding of software testing fundamentals",
+        "Ability to write and execute structured test cases",
+        "Basic experience with browser developer tools",
+        "Clear bug reporting and communication skills"
+      ],
+      "niceToHave": [
+        "Knowledge of JavaScript or TypeScript",
+        "Experience using Jira in a development team"
+      ],
+      "benefits": [
+        "QA mentorship",
+        "Flexible hours",
+        "Training budget",
+        "Paid holidays"
+      ],
+      "applicants": 11,
+      "savedCount": 0,
+      "saved": false
+    },
+    {
+      "id": 4,
+      "companyId": 4,
+      "title": "Product Designer",
+      "company": "PixelNest",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Contract",
+      "level": "middle",
+      "category": "design",
+      "salary": "$50,000–$70,000",
+      "stack": [
+        "Figma",
+        "Prototyping",
+        "UI/UX"
+      ],
+      "date": "2026-12-05",
+      "liked": false,
+      "likes": 16,
+      "description": "PixelNest designs digital products for startups and established teams. As a product designer, you will research user problems, create interfaces and work with developers to ship intuitive experiences.",
+      "responsibilities": [
+        "Design user flows, wireframes and high-fidelity screens",
+        "Build clickable prototypes and present design decisions",
+        "Maintain reusable components in Figma",
+        "Collaborate with product managers and developers"
+      ],
+      "requirements": [
+        "2+ years of product or UX/UI design experience",
+        "Strong Figma and prototyping skills",
+        "Portfolio showing completed digital products",
+        "Ability to explain user-centered design decisions"
+      ],
+      "niceToHave": [
+        "Experience with usability testing",
+        "Knowledge of design systems and accessibility"
+      ],
+      "benefits": [
+        "Flexible contract schedule",
+        "Design tool allowance",
+        "Learning budget",
+        "Remote collaboration"
+      ],
+      "applicants": 15,
+      "savedCount": 0
+    },
+    {
+      "id": 5,
+      "companyId": 5,
+      "title": "Backend Developer",
+      "company": "CloudSprout",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "senior",
+      "category": "backend",
+      "salary": "$70,000–$95,000",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "date": "2026-11-27",
+      "liked": false,
+      "likes": 14,
+      "description": "CloudSprout builds cloud-based services for business teams. We need a senior backend developer to design dependable APIs, improve data processing and guide engineering decisions across multiple services.",
+      "responsibilities": [
+        "Design and implement APIs with Python and FastAPI",
+        "Model and optimize PostgreSQL data structures",
+        "Review backend code and support junior engineers",
+        "Improve monitoring, performance and system resilience"
+      ],
+      "requirements": [
+        "5+ years of backend software development",
+        "Strong Python and relational database skills",
+        "Experience designing and securing REST APIs",
+        "Confidence with automated testing and code review"
+      ],
+      "niceToHave": [
+        "Experience with containers or cloud infrastructure",
+        "Knowledge of distributed systems"
+      ],
+      "benefits": [
+        "Remote-first team",
+        "Flexible hours",
+        "Professional development budget",
+        "Paid vacation"
+      ],
+      "applicants": 28,
+      "savedCount": 0
+    },
+    {
+      "id": 6,
+      "companyId": 4,
+      "title": "Junior Graphic Designer",
+      "company": "PixelNest",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Internship",
+      "level": "junior",
+      "category": "design",
+      "salary": "$20,000–$25,000",
+      "stack": [
+        "Photoshop",
+        "Illustrator",
+        "Figma"
+      ],
+      "date": "2026-11-29",
+      "liked": false,
+      "likes": 12,
+      "description": "PixelNest creates visual identities and marketing experiences for digital brands. This junior designer role focuses on producing clear graphics while developing practical design skills with support from the team.",
+      "responsibilities": [
+        "Prepare social graphics and campaign materials",
+        "Adapt layouts for web and mobile formats",
+        "Organize design files and export production assets",
+        "Apply feedback from senior designers"
+      ],
+      "requirements": [
+        "Portfolio of graphic design or student projects",
+        "Basic Adobe Photoshop and Illustrator skills",
+        "Understanding of typography and composition",
+        "Attention to detail and willingness to learn"
+      ],
+      "niceToHave": [
+        "Experience with Figma",
+        "Basic motion graphics knowledge"
+      ],
+      "benefits": [
+        "Mentorship program",
+        "Flexible hours",
+        "Creative workshops",
+        "Paid time off"
+      ],
+      "applicants": 9,
+      "savedCount": 0
+    },
+    {
+      "id": 7,
+      "companyId": 3,
+      "title": "Frontend Developer",
+      "company": "TestPilot",
+      "location": "Kyiv, Ukraine",
+      "workType": "on-site",
+      "employmentType": "Full-time",
+      "level": "middle",
+      "category": "frontend",
+      "salary": "$55,000–$75,000",
+      "stack": [
+        "Vue.js",
+        "TypeScript",
+        "SCSS"
+      ],
+      "date": "2026-12-04",
+      "liked": false,
+      "likes": 10,
+      "description": "TestPilot is expanding its product dashboard in Kyiv. Join our frontend team to implement Vue interfaces, work alongside QA engineers and help users track testing workflows with clarity.",
+      "responsibilities": [
+        "Develop dashboard features using Vue.js",
+        "Write maintainable TypeScript and SCSS",
+        "Integrate application views with backend APIs",
+        "Investigate defects and improve accessibility"
+      ],
+      "requirements": [
+        "2+ years of frontend engineering experience",
+        "Working knowledge of Vue.js and TypeScript",
+        "Experience building responsive layouts",
+        "Comfort with Git and code reviews"
+      ],
+      "niceToHave": [
+        "Experience with component testing",
+        "Knowledge of CI pipelines"
+      ],
+      "benefits": [
+        "Modern Kyiv office",
+        "Professional training",
+        "Paid vacation",
+        "Team events"
+      ],
+      "applicants": 20,
+      "savedCount": 0
+    },
+    {
+      "id": 8,
+      "companyId": 1,
+      "title": "QA Engineer",
+      "company": "FlowForge",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "junior",
+      "category": "other",
+      "salary": "$35,000–$50,000",
+      "stack": [
+        "Cypress",
+        "Postman",
+        "Git"
+      ],
+      "date": "2026-11-07",
+      "liked": false,
+      "likes": 8,
+      "description": "FlowForge needs a junior QA engineer to safeguard the quality of developer-facing features. You will test workflows end to end and help the team find issues before new releases.",
+      "responsibilities": [
+        "Test new features against acceptance criteria",
+        "Develop and maintain Cypress smoke tests",
+        "Validate APIs and document defects",
+        "Verify fixes and support regression testing"
+      ],
+      "requirements": [
+        "Fundamentals of manual and automated testing",
+        "Basic experience with Cypress or similar tools",
+        "Ability to write reproducible bug reports",
+        "Understanding of browser networking and Git"
+      ],
+      "niceToHave": [
+        "Experience with Postman collections",
+        "Familiarity with CI test reports"
+      ],
+      "benefits": [
+        "Remote work",
+        "QA mentorship",
+        "Learning budget",
+        "Flexible hours"
+      ],
+      "applicants": 13,
+      "savedCount": 0
+    },
+    {
+      "id": 9,
+      "companyId": 5,
+      "title": "Backend Developer",
+      "company": "CloudSprout",
+      "location": "Warsaw, Poland",
+      "workType": "on-site",
+      "employmentType": "Full-time",
+      "level": "middle",
+      "category": "backend",
+      "salary": "$60,000–$85,000",
+      "stack": [
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "date": "2026-11-18",
+      "liked": false,
+      "likes": 6,
+      "description": "CloudSprout is building scalable services for customers across Europe. As a backend developer based in Warsaw, you will own service endpoints and help modernize data access for core products.",
+      "responsibilities": [
+        "Build and maintain Node.js services with Express",
+        "Create MongoDB queries and data models",
+        "Write tests for API endpoints and integrations",
+        "Investigate production issues with the team"
+      ],
+      "requirements": [
+        "2+ years of backend JavaScript experience",
+        "Strong Node.js and Express fundamentals",
+        "Practical MongoDB experience",
+        "Knowledge of REST APIs and Git workflows"
+      ],
+      "niceToHave": [
+        "Familiarity with Docker",
+        "Exposure to message queues"
+      ],
+      "benefits": [
+        "Warsaw office benefits",
+        "Learning budget",
+        "Paid time off",
+        "Career development plan"
+      ],
+      "applicants": 22,
+      "savedCount": 0
+    },
+    {
+      "id": 10,
+      "companyId": 6,
+      "title": "Product Designer",
+      "company": "EPAM Systems",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Contract",
+      "level": "middle",
+      "category": "design",
+      "salary": "$50,000–$70,000",
+      "stack": [
+        "Figma",
+        "Design Systems",
+        "FigJam"
+      ],
+      "date": "2026-11-20",
+      "liked": false,
+      "likes": 4,
+      "description": "EPAM Systems is looking for a product designer to help a cross-functional team improve enterprise user experiences. You will turn complex workflows into consistent, testable interface designs.",
+      "responsibilities": [
+        "Map user journeys and clarify product requirements",
+        "Create UI layouts and prototypes in Figma",
+        "Document and improve design system components",
+        "Present designs to stakeholders and engineers"
+      ],
+      "requirements": [
+        "2+ years of UX or product design experience",
+        "Strong Figma and design system knowledge",
+        "Portfolio demonstrating problem-solving skills",
+        "Ability to collaborate across disciplines"
+      ],
+      "niceToHave": [
+        "Experience facilitating workshops in FigJam",
+        "Knowledge of enterprise accessibility needs"
+      ],
+      "benefits": [
+        "Flexible contract hours",
+        "Remote collaboration",
+        "Training resources",
+        "International projects"
+      ],
+      "applicants": 17,
+      "savedCount": 0
+    },
+    {
+      "id": 11,
+      "companyId": 7,
+      "title": "Junior UI Designer",
+      "company": "MetricBloom",
+      "location": "Berlin, Germany",
+      "workType": "on-site",
+      "employmentType": "Full-time",
+      "level": "junior",
+      "category": "design",
+      "salary": "$30,000–$42,000",
+      "stack": [
+        "Figma",
+        "Wireframing",
+        "UI Design"
+      ],
+      "date": "2026-11-23",
+      "liked": false,
+      "likes": 2,
+      "description": "MetricBloom designs analytics products that make information easier to understand. This junior UI designer role supports dashboard layouts, responsive screens and a consistent visual language.",
+      "responsibilities": [
+        "Design interface screens from approved wireframes",
+        "Prepare reusable Figma components",
+        "Collaborate with developers on handoff details",
+        "Review implemented screens for visual accuracy"
+      ],
+      "requirements": [
+        "Portfolio of UI or academic design work",
+        "Basic Figma and wireframing skills",
+        "Understanding of spacing, typography and hierarchy",
+        "Readiness to accept and apply feedback"
+      ],
+      "niceToHave": [
+        "Interest in data visualization",
+        "Basic HTML and CSS knowledge"
+      ],
+      "benefits": [
+        "Design mentorship",
+        "Flexible start times",
+        "Paid leave",
+        "Creative learning sessions"
+      ],
+      "applicants": 8,
+      "savedCount": 0
+    },
+    {
+      "id": 12,
+      "companyId": 8,
+      "title": "Data Analyst",
+      "company": "LaunchLeaf",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Part-time",
+      "level": "junior",
+      "category": "data-ai",
+      "salary": "$25,000–$35,000",
+      "stack": [
+        "Python",
+        "SQL",
+        "Power BI"
+      ],
+      "date": "2026-11-30",
+      "liked": false,
+      "likes": 0,
+      "description": "LaunchLeaf uses analytics to guide product and growth decisions. As a junior data analyst, you will clean datasets, build reports and help colleagues understand key business metrics.",
+      "responsibilities": [
+        "Write SQL queries to retrieve business metrics",
+        "Prepare clean datasets using Python",
+        "Build interactive Power BI dashboards",
+        "Explain trends and anomalies to stakeholders"
+      ],
+      "requirements": [
+        "Basic SQL joins and aggregation knowledge",
+        "Practical Python or spreadsheet skills",
+        "Understanding of descriptive statistics",
+        "Ability to communicate findings clearly"
+      ],
+      "niceToHave": [
+        "Experience with Power Query",
+        "Knowledge of A/B testing basics"
+      ],
+      "benefits": [
+        "Flexible part-time hours",
+        "Analytics mentorship",
+        "Learning budget",
+        "Remote work"
+      ],
+      "applicants": 12,
+      "savedCount": 0
+    },
+    {
+      "id": 13,
+      "companyId": 9,
+      "title": "Marketing Intern",
+      "company": "StackHarbor",
+      "location": "Tallinn, Estonia",
+      "workType": "on-site",
+      "employmentType": "Internship",
+      "level": "junior",
+      "category": "other",
+      "salary": "$18,000–$24,000",
+      "stack": [
+        "Google Analytics",
+        "SEO",
+        "Canva"
+      ],
+      "date": "2026-11-12",
+      "liked": false,
+      "likes": 0,
+      "description": "StackHarbor is growing its marketing team in Tallinn. You will support content campaigns, track performance and learn how a technology company attracts and engages new customers.",
+      "responsibilities": [
+        "Help prepare marketing and social content",
+        "Monitor website and campaign metrics",
+        "Update SEO metadata and content calendars",
+        "Create simple graphics for promotions"
+      ],
+      "requirements": [
+        "Interest in digital marketing and technology",
+        "Basic spreadsheet and communication skills",
+        "Familiarity with social platforms",
+        "Willingness to learn analytics tools"
+      ],
+      "niceToHave": [
+        "Experience with Google Analytics",
+        "Knowledge of Canva or SEO basics"
+      ],
+      "benefits": [
+        "Marketing mentorship",
+        "Internship certificate",
+        "Team workshops",
+        "Flexible working hours"
+      ],
+      "applicants": 6,
+      "savedCount": 0
+    },
+    {
+      "id": 14,
+      "companyId": 2,
+      "title": "DevOps Engineer",
+      "company": "BrightStack",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "senior",
+      "category": "devops",
+      "salary": "$70,000–$95,000",
+      "stack": [
+        "Docker",
+        "Kubernetes",
+        "Terraform"
+      ],
+      "date": "2026-11-13",
+      "liked": false,
+      "likes": 0,
+      "description": "BrightStack operates cloud infrastructure for a growing portfolio of products. We need a senior DevOps engineer to make delivery pipelines reliable and support developers with automated environments.",
+      "responsibilities": [
+        "Maintain CI/CD pipelines and deployment workflows",
+        "Manage Kubernetes clusters and Docker images",
+        "Provision infrastructure with Terraform",
+        "Improve monitoring, security and incident response"
+      ],
+      "requirements": [
+        "5+ years in DevOps or infrastructure roles",
+        "Strong Docker and Kubernetes experience",
+        "Infrastructure as Code skills with Terraform",
+        "Practical Linux and networking knowledge"
+      ],
+      "niceToHave": [
+        "Experience with cloud cost optimization",
+        "Knowledge of observability stacks"
+      ],
+      "benefits": [
+        "Remote-first workplace",
+        "On-call compensation",
+        "Certification budget",
+        "Flexible hours"
+      ],
+      "applicants": 32,
+      "savedCount": 0
+    },
+    {
+      "id": 15,
+      "companyId": 4,
+      "title": "Motion Graphics Designer",
+      "company": "PixelNest",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "middle",
+      "category": "animation",
+      "salary": "$48,000–$64,000",
+      "stack": [
+        "After Effects",
+        "Cinema 4D",
+        "Premiere Pro"
+      ],
+      "date": "2026-11-29",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "PixelNest creates motion-led campaigns for digital products. As a motion graphics designer, you will transform concepts into engaging animations for product videos, advertising and social channels.",
+      "responsibilities": [
+        "Animate typography and interface elements",
+        "Create short motion graphics for campaigns",
+        "Edit video sequences and export final assets",
+        "Collaborate with designers on visual direction"
+      ],
+      "requirements": [
+        "2+ years of motion design experience",
+        "Strong Adobe After Effects skills",
+        "Portfolio of completed animation projects",
+        "Understanding of timing and visual storytelling"
+      ],
+      "niceToHave": [
+        "Cinema 4D experience",
+        "Knowledge of sound synchronization"
+      ],
+      "benefits": [
+        "Creative software allowance",
+        "Flexible remote hours",
+        "Learning budget",
+        "Paid vacation"
+      ],
+      "applicants": 14,
+      "savedCount": 0
+    },
+    {
+      "id": 16,
+      "companyId": 7,
+      "title": "2D Animator",
+      "company": "MetricBloom",
+      "location": "Berlin, Germany",
+      "workType": "hybrid",
+      "employmentType": "Contract",
+      "level": "junior",
+      "category": "animation",
+      "salary": "$32,000–$45,000",
+      "stack": [
+        "Adobe Animate",
+        "Illustrator",
+        "Storyboard"
+      ],
+      "date": "2026-11-24",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "MetricBloom is seeking a junior 2D animator to illustrate stories and explain product features through movement. You will work from storyboards and iterate with designers on short scenes.",
+      "responsibilities": [
+        "Create 2D character and interface animations",
+        "Prepare storyboards and visual references",
+        "Export animations for web and presentations",
+        "Revise motion sequences based on feedback"
+      ],
+      "requirements": [
+        "Portfolio demonstrating 2D animation fundamentals",
+        "Basic Adobe Animate or similar software skills",
+        "Understanding of keyframes and timing",
+        "Good visual organization and teamwork"
+      ],
+      "niceToHave": [
+        "Experience with Illustrator",
+        "Awareness of lightweight web animation"
+      ],
+      "benefits": [
+        "Flexible hybrid schedule",
+        "Mentorship",
+        "Creative workshops",
+        "Paid leave"
+      ],
+      "applicants": 7,
+      "savedCount": 0
+    },
+    {
+      "id": 17,
+      "companyId": 2,
+      "title": "Sound Designer",
+      "company": "BrightStack",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Contract",
+      "level": "middle",
+      "category": "music-audio",
+      "salary": "$42,000–$58,000",
+      "stack": [
+        "Audition",
+        "Reaper",
+        "Sound Design"
+      ],
+      "date": "2026-11-22",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "BrightStack produces interactive products that benefit from thoughtful sound. As a sound designer, you will craft audio cues, edit recordings and support polished multimedia experiences.",
+      "responsibilities": [
+        "Design effects and feedback sounds for interfaces",
+        "Edit and clean recorded audio",
+        "Organize reusable audio asset libraries",
+        "Collaborate with developers on audio integration"
+      ],
+      "requirements": [
+        "2+ years of sound design or audio production",
+        "Experience with Reaper or Adobe Audition",
+        "Strong listening and editing skills",
+        "Ability to deliver properly formatted audio files"
+      ],
+      "niceToHave": [
+        "Interactive audio implementation experience",
+        "Basic knowledge of audio accessibility"
+      ],
+      "benefits": [
+        "Remote contract flexibility",
+        "Audio equipment allowance",
+        "Creative development budget",
+        "Paid project breaks"
+      ],
+      "applicants": 10,
+      "savedCount": 0
+    },
+    {
+      "id": 18,
+      "companyId": 3,
+      "title": "Audio Engineer",
+      "company": "TestPilot",
+      "location": "Kyiv, Ukraine",
+      "workType": "hybrid",
+      "employmentType": "Full-time",
+      "level": "junior",
+      "category": "music-audio",
+      "salary": "$30,000–$44,000",
+      "stack": [
+        "Pro Tools",
+        "Mixing",
+        "Audio Editing"
+      ],
+      "date": "2026-11-20",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "TestPilot creates training and product demonstration content. Our audio engineer will ensure recordings, narration and presentations have clear, consistent sound quality.",
+      "responsibilities": [
+        "Record narration and digital product demonstrations",
+        "Mix and edit dialogue and sound effects",
+        "Remove noise and balance loudness levels",
+        "Maintain organized source and final audio files"
+      ],
+      "requirements": [
+        "Working knowledge of Pro Tools or a similar DAW",
+        "Understanding of EQ, compression and mixing",
+        "Ability to follow audio delivery specifications",
+        "Careful attention to recording quality"
+      ],
+      "niceToHave": [
+        "Experience with podcast post-production",
+        "Basic microphone setup knowledge"
+      ],
+      "benefits": [
+        "Hybrid team schedule",
+        "Audio skill development",
+        "Paid leave",
+        "Equipment support"
+      ],
+      "applicants": 5,
+      "savedCount": 0
+    },
+    {
+      "id": 19,
+      "companyId": 6,
+      "title": "Financial Analyst",
+      "company": "EPAM Systems",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "middle",
+      "category": "finance",
+      "salary": "$55,000–$72,000",
+      "stack": [
+        "Excel",
+        "Power BI",
+        "Forecasting"
+      ],
+      "date": "2026-11-27",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "EPAM Systems is looking for a financial analyst to support planning and performance reviews. You will create transparent financial models and turn operational numbers into useful forecasts.",
+      "responsibilities": [
+        "Build budgets and rolling financial forecasts",
+        "Prepare monthly variance and profitability reports",
+        "Create dashboards in Excel and Power BI",
+        "Explain results and assumptions to stakeholders"
+      ],
+      "requirements": [
+        "2+ years of finance or analytical experience",
+        "Strong Excel and financial modeling skills",
+        "Understanding of budgets and variance analysis",
+        "Ability to communicate quantitative findings"
+      ],
+      "niceToHave": [
+        "SQL knowledge",
+        "Experience automating recurring reports"
+      ],
+      "benefits": [
+        "Remote work",
+        "Professional certification support",
+        "Flexible hours",
+        "Paid vacation"
+      ],
+      "applicants": 19,
+      "savedCount": 0
+    },
+    {
+      "id": 20,
+      "companyId": 9,
+      "title": "Finance Operations Specialist",
+      "company": "StackHarbor",
+      "location": "Tallinn, Estonia",
+      "workType": "hybrid",
+      "employmentType": "Full-time",
+      "level": "junior",
+      "category": "finance",
+      "salary": "$34,000–$46,000",
+      "stack": [
+        "Excel",
+        "SQL",
+        "Reporting"
+      ],
+      "date": "2026-11-19",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "StackHarbor seeks a finance operations specialist to keep internal payment records accurate. You will reconcile transactions, improve reporting and coordinate routine finance processes.",
+      "responsibilities": [
+        "Reconcile invoices, payments and account records",
+        "Track outstanding items and investigate discrepancies",
+        "Create operational reports using Excel and SQL",
+        "Document and streamline finance workflows"
+      ],
+      "requirements": [
+        "Understanding of basic accounting processes",
+        "Strong spreadsheet accuracy and organization",
+        "Basic SQL querying or willingness to learn",
+        "Professional written communication"
+      ],
+      "niceToHave": [
+        "Experience with payment reconciliation tools",
+        "Knowledge of internal controls"
+      ],
+      "benefits": [
+        "Hybrid working model",
+        "Finance mentorship",
+        "Paid time off",
+        "Training opportunities"
+      ],
+      "applicants": 8,
+      "savedCount": 0
+    },
+    {
+      "id": 21,
+      "companyId": 8,
+      "title": "Social Media Manager",
+      "company": "LaunchLeaf",
+      "location": "Cologne, Poland",
+      "workType": "remote",
+      "employmentType": "Full-time",
+      "level": "middle",
+      "category": "social",
+      "salary": "$38,000–$52,000",
+      "stack": [
+        "Content Strategy",
+        "Analytics",
+        "Canva"
+      ],
+      "date": "2026-11-26",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "LaunchLeaf is expanding its online community and digital presence. As a social media manager, you will plan content, coordinate campaigns and use analytics to improve engagement.",
+      "responsibilities": [
+        "Plan and schedule content across social platforms",
+        "Write engaging posts and campaign briefs",
+        "Monitor community responses and brand sentiment",
+        "Report on reach, engagement and campaign results"
+      ],
+      "requirements": [
+        "2+ years of social media management experience",
+        "Strong copywriting and content planning skills",
+        "Ability to interpret platform analytics",
+        "Good collaboration with designers and marketing"
+      ],
+      "niceToHave": [
+        "Experience with paid social campaigns",
+        "Familiarity with Canva or video editing"
+      ],
+      "benefits": [
+        "Flexible remote work",
+        "Content tools budget",
+        "Professional training",
+        "Paid holidays"
+      ],
+      "applicants": 16,
+      "savedCount": 0
+    },
+    {
+      "id": 22,
+      "companyId": 1,
+      "title": "Community Manager",
+      "company": "FlowForge",
+      "location": "Remote",
+      "workType": "remote",
+      "employmentType": "Part-time",
+      "level": "junior",
+      "category": "social",
+      "salary": "$28,000–$40,000",
+      "stack": [
+        "Community",
+        "Discord",
+        "Copywriting"
+      ],
+      "date": "2026-11-18",
+      "liked": false,
+      "likes": 0,
+      "saved": false,
+      "description": "FlowForge supports a community of software engineers and product builders. As a part-time community manager, you will welcome members, share resources and keep discussions helpful and active.",
+      "responsibilities": [
+        "Moderate community channels and answer questions",
+        "Organize online events and discussion sessions",
+        "Write announcements and resource roundups",
+        "Collect feedback for the product team"
+      ],
+      "requirements": [
+        "Clear and friendly written communication",
+        "Experience participating in online communities",
+        "Strong organization and follow-through",
+        "Interest in developer tools and technology"
+      ],
+      "niceToHave": [
+        "Experience moderating Discord servers",
+        "Basic knowledge of technical content writing"
+      ],
+      "benefits": [
+        "Part-time flexible hours",
+        "Community event budget",
+        "Remote work",
+        "Learning resources"
+      ],
+      "applicants": 9,
+      "savedCount": 0
     }
   ],
   "t9_companies": [
     {
       "id": 1,
-      "name": "Startly"
+      "name": "FlowForge"
     },
     {
       "id": 2,
-      "name": "TechNova"
-    }
-  ],
-  "t9_applications": [
+      "name": "BrightStack"
+    },
     {
-      "id": 1,
-      "jobId": 1,
-      "name": "Jane",
-      "email": "jane@example.com",
-      "cvUrl": "#",
-      "date": "2025-09-01"
+      "id": 3,
+      "name": "TestPilot"
+    },
+    {
+      "id": 4,
+      "name": "PixelNest"
+    },
+    {
+      "id": 5,
+      "name": "CloudSprout"
+    },
+    {
+      "id": 6,
+      "name": "EPAM Systems"
+    },
+    {
+      "id": 7,
+      "name": "MetricBloom"
+    },
+    {
+      "id": 8,
+      "name": "LaunchLeaf"
+    },
+    {
+      "id": 9,
+      "name": "StackHarbor"
     }
   ],
+  "t9_applications": [],
   "t10_recipes": [
     {
       "id": 1,

@@ -8,14 +8,38 @@
 @use "layout/header";
 @use "layout/footer";
 @use "components/index" as components;
-@use "pages/home";
-@use "pages/jobs";
-@use "pages/job-details";
-@use "pages/apply";
+@use "components/job-card" as job-card;
+@use "pages/home" as home;
+@use "pages/jobs" as jobs;
+@use "pages/job-details" as job-details;
+@use "pages/apply" as apply;
 @use "themes/index" as themes;
 @use "vendors/index" as vendors;
 @use "base/animations";
 @use "base/print";
 
 
-@use "pages/responsive-fixes";
+
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  @include home.responsive-tablet;
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  @include home.responsive-compact-tablet;
+}
+@media (max-width: 767px) {
+  @include home.responsive-mobile;
+  @include jobs.responsive-mobile;
+  @include apply.responsive-mobile;
+  @include job-details.responsive-mobile;
+}
+@media (max-width: 359px) {
+  @include home.responsive-small-mobile;
+  @include job-details.responsive-small-mobile;
+}
+
+@include jobs.api-layout;
+@include home.api-layout;
+@include job-details.api-layout;
+@include apply.api-layout;
+@include job-card.api-layout;

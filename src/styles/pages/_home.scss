@@ -1,3 +1,4 @@
+@use "../abstracts/mixins" as m;
 @use "../abstracts/variables" as v;
 @use "../abstracts/grid-system" as grid;
 
@@ -39,9 +40,7 @@
   position: absolute;
   top: 224px;
   left: 0;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  @include m.flex-center(16px);
   width: 620px;
   height: 48px;
 }
@@ -101,9 +100,7 @@
 }
 
 .categories__list {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 24px;
+  @include m.grid-layout(4, 24px);
   width: 100%;
   list-style: none;
   margin: 32px 0 0;
@@ -126,9 +123,7 @@
 }
 
 .startups__list {
-  display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: 35px;
+  @include m.grid-layout(5, 35px);
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
@@ -152,15 +147,15 @@
   width: 245px;
   height: 48px;
   min-height: 48px;
-  border: 1px solid #087d73;
+  border: 1px solid v.$color-banner;
   border-radius: 5px;
   color: #fff;
-  background: #087d73;
+  background: v.$color-banner;
   font: 600 16px/24px Inter, Arial, sans-serif;
 }
 
 .hero__button:hover {
-  background: #0e9488;
+  background: v.$color-primary;
 }
 
 .categories__item {
@@ -172,7 +167,7 @@
   gap: 4px 16px;
   height: 116px;
   padding: 24px;
-  background: #f3f8f7;
+  background: v.$color-surface;
   border-radius: 5px;
 }
 
@@ -202,16 +197,6 @@
   font: 400 14px/20px Inter, Arial, sans-serif;
 }
 
-.categories__item:last-child a {
-  color: #408b83;
-}
-
-.categories__item:last-child .categories__icon {
-  border-radius: 4px;
-  background: #0e9488;
-  color: #fff;
-  padding: 16px;
-}
 
 .latest-jobs .job-card {
   display: flex;
@@ -237,7 +222,7 @@
   gap: 8px;
   align-items: center;
   margin: 8px 0 0;
-  color: #707788;
+  color: v.$color-muted;
   font: 400 14px/20px Inter, Arial, sans-serif;
   white-space: nowrap;
 }
@@ -255,9 +240,7 @@
 
 .latest-jobs .job-card__employer {
   order: 3;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @include m.flex-center(12px);
   min-height: 48px;
   margin-top: auto;
 }
@@ -272,14 +255,14 @@
 
 .latest-jobs .job-card__employer strong {
   display: block;
-  color: #10243e;
+  color: v.$color-text;
   font: 600 16px/20px Inter, Arial, sans-serif;
 }
 
 .latest-jobs .job-card__employer span:not(.job-card__employer-logo) {
   display: block;
   margin-top: 4px;
-  color: #707788;
+  color: v.$color-muted;
   font: 400 14px/20px Inter, Arial, sans-serif;
 }
 
@@ -337,9 +320,6 @@
   height: 32px;
 }
 
-.startups__item:nth-child(n/**/+5) .startups__logo {
-  background: #0e9488;
-}
 
 .startups__item h3 {
   font-size: 16px;
@@ -365,7 +345,7 @@
   width: min(1140px,calc(100% - 32px));
   height: 220px;
   border-radius: 16px;
-  background: #087d73;
+  background: v.$color-banner;
 }
 
 .job-banner__title {
@@ -397,7 +377,7 @@
   border: 0;
   border-radius: 4px;
   background: #fff;
-  color: #087d73;
+  color: v.$color-banner;
   font: 600 14px/20px Inter, Arial, sans-serif;
 }
 
@@ -632,7 +612,7 @@
 }
 @media (max-width: 767px) {
   .hero {
-    background: #f3f8f7;
+    background: v.$color-surface;
   }
 
   .hero__button {
@@ -712,7 +692,7 @@
     width: 56px;
     height: 56px;
     margin-bottom: 8px;
-    background: #ff6b4a;
+    background: v.$color-accent;
   }
 
   .job-banner {
@@ -751,4 +731,293 @@
   background-color: #fff;
   }
 
+}
+
+@mixin api-layout {
+  .latest-jobs:has(#home-jobs-status) {
+    height: auto;
+    min-height: 698px;
+  }
+
+  .latest-jobs:has(#home-jobs-status) .latest-jobs__list {
+    height: auto;
+  }
+
+  .latest-jobs .job-card--home {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 174px;
+    min-height: 174px;
+    gap: 0;
+    padding: 24px;
+    border: 1px solid #a4abbd;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .latest-jobs .job-card--home .job-card__title {
+    font: 400 16px/24px Inter, Arial, sans-serif;
+    margin: 0 0 8px;
+    color: v.$color-text;
+    overflow-wrap: anywhere;
+  }
+
+  .latest-jobs .job-card--home .job-card__salary-row {
+    order: 2;
+    @include m.flex-center(8px);
+    min-width: 0;
+    margin: 8px 0 0;
+  }
+
+  .latest-jobs .job-card--home .job-card__contract {
+    flex: none;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 8px;
+    border-radius: 3px;
+    background: #fff1ed;
+    color: #b42318;
+    font: 400 12px/20px Inter, Arial, sans-serif;
+    white-space: nowrap;
+  }
+
+  .latest-jobs .job-card--home .job-card__salary {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    color: v.$color-muted;
+    font: 400 14px/20px Inter, Arial, sans-serif;
+    white-space: nowrap;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer {
+    @include m.flex-center(12px);
+    width: 100%;
+    min-height: 48px;
+    margin: auto 0 0;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-logo {
+    display: block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    background: #a4abbd;
+    border-radius: 4px;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-name {
+    display: block;
+    color: v.$color-text;
+    font: 600 16px/20px Inter, Arial, sans-serif;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-location {
+    display: block;
+    margin: 0;
+    color: v.$color-muted;
+    font: 400 14px/20px Inter, Arial, sans-serif;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .latest-jobs .job-card--home .job-card__save {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #a4abbd;
+    cursor: pointer;
+  }
+
+  .latest-jobs .job-card--home .job-card__save-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 767px) {
+    .latest-jobs .job-card--home {
+      height: 174px;
+      min-height: 174px;
+      padding: 16px;
+    }
+
+    .latest-jobs .job-card--home .job-card__title {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .latest-jobs .job-card--home .job-card__salary {
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .latest-jobs .job-card--home .job-card__employer-logo {
+      flex-basis: 44px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .latest-jobs .job-card--home .job-card__employer-name {
+      font-size: 14px;
+    }
+
+    .latest-jobs .job-card--home .job-card__employer-location {
+      font-size: 12px;
+    }
+  }
+}
+
+.latest-jobs__retry[hidden] { display: none; }
+.latest-jobs__retry {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid #087f76;
+  border-radius: 6px;
+  background: #fff;
+  color: #087f76;
+  font: 600 14px/20px Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+
+@mixin responsive-tablet {
+  .home .hero {
+    height: auto;
+    min-height: 450px;
+    padding: 48px 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 40%);
+    gap: 24px;
+  }
+
+  .home .hero__content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home .hero__title,
+  .home .hero__description {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home .hero__title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .home .hero__search {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home .hero__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+  }
+
+  .home .hero__button {
+    flex: 0 0 auto;
+  }
+
+  .home .hero__picture,
+  .home .hero__image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .home .categories,
+  .home .latest-jobs,
+  .home .startups {
+    height: auto;
+    min-height: 0;
+    padding: 32px;
+  }
+
+  .home .categories__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home .latest-jobs__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home .startups__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@mixin responsive-compact-tablet {
+  .home .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home .hero__content {
+    min-height: 272px;
+  }
+
+  .home .hero__picture {
+    display: none;
+  }
+}
+
+@mixin responsive-mobile {
+  .home .hero {
+    height: auto;
+    min-height: 404px;
+  }
+
+  .home .categories,
+  .home .latest-jobs,
+  .home .startups {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  .home .categories .section-heading__title,
+  .home .startups .section-heading__title {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  .home .job-banner {
+    height: auto;
+    min-height: 252px;
+  }
+}
+
+@mixin responsive-small-mobile {
+  .home .hero__title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .home .hero__description {
+    font-size: 16px;
+    line-height: 24px;
+  }
 }

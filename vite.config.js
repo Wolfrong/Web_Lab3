@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ejs from "ejs";
-import { homeJobs, catalogJobs } from "./src/templates/data/jobs.js";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 
@@ -12,7 +11,7 @@ function renderEjsPages() {
     transformIndexHtml: {
       order: "pre",
       handler(html, context) {
-        return ejs.render(html, { homeJobs, catalogJobs }, {
+        return ejs.render(html, {}, {
           filename: context.filename
         });
       }

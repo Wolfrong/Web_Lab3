@@ -44,14 +44,14 @@
         <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
       <ul class="categories__list">
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#design"></use></svg><a href="./jobs.html" data-i18n="home.categories.design">Design</a><span>357 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#code"></use></svg><a href="./jobs.html" data-i18n="home.categories.programming">Programming</a><span>312 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#marketing"></use></svg><a href="./jobs.html" data-i18n="home.categories.marketing">Marketing</a><span>112 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#animation"></use></svg><a href="./jobs.html" data-i18n="home.categories.animation">Animation</a><span>101 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#music"></use></svg><a href="./jobs.html" data-i18n="home.categories.musicAudio">Music &amp; Audio</a><span>350 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#finance"></use></svg><a href="./jobs.html" data-i18n="home.categories.finance">Finance</a><span>170 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#social"></use></svg><a href="./jobs.html" data-i18n="home.categories.social">Social</a><span>112 Open positions</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#science"></use></svg><a href="./jobs.html" data-i18n="home.categories.dataScience">Data Science</a><span>57 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#design"></use></svg><a href="./jobs.html?categories=design" data-i18n="home.categories.design">Design</a><span>357 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#code"></use></svg><a href="./jobs.html?categories=programming" data-i18n="home.categories.programming">Programming</a><span>312 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#marketing"></use></svg><a href="./jobs.html?categories=marketing" data-i18n="home.categories.marketing">Marketing</a><span>112 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#animation"></use></svg><a href="./jobs.html?categories=animation" data-i18n="home.categories.animation">Animation</a><span>101 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#music"></use></svg><a href="./jobs.html?categories=music-audio" data-i18n="home.categories.musicAudio">Music &amp; Audio</a><span>350 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#finance"></use></svg><a href="./jobs.html?categories=finance" data-i18n="home.categories.finance">Finance</a><span>170 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#social"></use></svg><a href="./jobs.html?categories=social" data-i18n="home.categories.social">Social</a><span>112 Open positions</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#science"></use></svg><a href="./jobs.html?categories=data-science" data-i18n="home.categories.dataScience">Data Science</a><span>57 Open positions</span></li>
       </ul>
       <a class="section-heading__link-mobile" href="./jobs.html">View All</a>
     </section>
@@ -61,10 +61,9 @@
         <h2 class="section-heading__title" id="latest-jobs-title" data-i18n="home.latestJobs.title">Latest jobs</h2>
         <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
+      <p class="api-status" id="home-jobs-status" role="status" aria-live="polite"></p>
       <div class="latest-jobs__list">
-        <% for (const job of homeJobs) { %>
-        <%- include('./src/templates/partials/job-card.ejs', { job, variant: 'home' }) %>
-        <% } %>
+
       </div>
       <a class="section-heading__link-mobile" href="./jobs.html">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
     </section>
@@ -92,6 +91,7 @@
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'home' }) %>
+  <script type="module" src="/src/js/pages-home.js"></script>
 </body>
 </html>
 
