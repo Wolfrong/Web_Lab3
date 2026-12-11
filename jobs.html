@@ -74,12 +74,12 @@
         </header>
 
         <div class="job-results__toolbar"><label class="job-results__search-label" for="jobs-search">Search <input id="jobs-search" type="search" name="search" placeholder="Search jobs" autocomplete="off" aria-label="Search jobs by title, company, location or skill" maxlength="100"></label><label for="jobs-sort">Sort <select id="jobs-sort"><option value="newest">Newest</option><option value="salary-high">Highest salary</option><option value="salary-low">Lowest salary</option><option value="title">Job title</option></select></label></div>
-        <p class="job-results__status" id="jobs-status" role="status" aria-live="polite">Loading jobs...</p>
+        <p class="job-results__status job-results__status--loading" id="jobs-status" role="status" aria-live="polite">Loading jobs...</p>
         <div class="job-results__list">
 
         </div>
 
-        <nav class="pagination" aria-label="Job listing pages"></nav>
+        <nav class="pagination" aria-label="Job listing pages" hidden></nav>
       </section>
     </div>
   </main>

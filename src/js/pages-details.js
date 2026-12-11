@@ -1,25 +1,34 @@
 import { ItemService } from "./services/ItemService.js";
+import { HashRouter, parseRoute, routeHref } from "./router/HashRouter.js";
 
 const service = new ItemService();
 const getId = () => {
-  const id = Number(window.location.hash.match(/^#\/item\/(\d+)$/)?.[1]);
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
+  const route = parseRoute(location.hash);
+  return route.page === "item" ? route.id : null;
 };
 let currentRequest = 0;
-const status = document.createElement("p");
-status.className = "api-status";
-status.setAttribute("role", "status");
-document.querySelector(".job-detail__summary")?.append(status);
-const retry = document.createElement("button");
-retry.type = "button";
-retry.className = "api-status__retry";
-retry.textContent = "Retry loading";
-retry.hidden = true;
-status.after(retry);
+const status = document.querySelector("#job-details-status");
+const feedback = document.querySelector("#job-details-feedback");
+const retry = document.querySelector("#job-details-retry");
+const saveStatus = document.querySelector(".job-detail__save-status");
+const content = document.querySelectorAll(".job-detail__header, .job-details__layout, .job-details__bottom-apply");
+const breadcrumb = document.querySelector('.breadcrumbs__item[aria-current="page"]');
+const showContent = (visible) => {
+  content.forEach((element) => { element.hidden = !visible; });
+  feedback.hidden = visible;
+};
 retry.addEventListener("click", () => init(true));
 
 async function init(force = false) {
   retry.hidden = true;
+  showContent(false);
+  status.classList.remove("job-details__status--error");
+  saveStatus.textContent = "";
+  document.title = "Job Board | Job Details";
+  breadcrumb.textContent = "Job details";
+  for (const link of document.querySelectorAll('main a[href^="./jobs.html"]')) {
+    link.href = routeHref("list", { search: location.search });
+  }
   const request = ++currentRequest;
   status.textContent = "Loading job details...";
   try {
@@ -29,10 +38,9 @@ async function init(force = false) {
       return;
     }
     const job = await service.find(id, force);
-    if (request !== currentRequest) return;
+    if (request !== currentRequest) {return;}
     document.querySelector("#job-detail-title").textContent = job.title;
     document.title = `${job.title} | Job Board`;
-    const breadcrumb = document.querySelector('.breadcrumbs__item[aria-current="page"]');
     if (breadcrumb) {
       breadcrumb.textContent = job.title;
       breadcrumb.removeAttribute("data-i18n");
@@ -98,15 +106,16 @@ async function init(force = false) {
     };
     syncSavedCount();
     document.querySelector(".job-overview__title")?.after(savedCount);
-    for (const link of document.querySelectorAll('a[href^="./apply.html"]')) link.href = `./apply.html#/item/${id}`;
+    for (const link of document.querySelectorAll('a[href^="./apply.html"]')) {link.href = routeHref("apply", { id, search: location.search });}
     for (const button of document.querySelectorAll(".job-detail__save, .job-overview__save")) {
       const replacement = button.cloneNode(true);
       button.replaceWith(replacement);
       replacement.setAttribute("aria-pressed", String(Boolean(job.saved)));
       replacement.addEventListener("click", async () => {
-        if (replacement.disabled) return;
+        if (replacement.disabled) {return;}
         const controls = [...document.querySelectorAll(".job-detail__save, .job-overview__save")];
         controls.forEach((control) => { control.disabled = true; });
+        saveStatus.textContent = "";
         const oldSaved = Boolean(job.saved);
         job.saved = !oldSaved;
         syncSavedCount(Number(job.savedCount || 0) + (job.saved ? 1 : -1));
@@ -118,19 +127,24 @@ async function init(force = false) {
           job.saved = oldSaved;
           syncSavedCount();
           controls.forEach((control) => control.setAttribute("aria-pressed", String(oldSaved)));
-          status.textContent = "Unable to save. Please try again.";
+          if (request === currentRequest) { saveStatus.textContent = "Unable to save. Please try again."; }
         } finally {
           controls.forEach((control) => { control.disabled = false; });
         }
       });
     }
     status.textContent = "";
+    showContent(true);
   } catch {
     if (request === currentRequest) {
-      status.textContent = "Unable to load this job. Check the local API.";
+      status.textContent = "Unable to load this job. Check the local API or return to the jobs catalog.";
+      status.classList.add("job-details__status--error");
       retry.hidden = false;
     }
   }
 }
-window.addEventListener("hashchange", init);
-init();
+const router = new HashRouter(() => init());
+router.resolve();
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) { init(true); }
+});

@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -31,9 +32,9 @@ button, input, select, textarea {
 body {
   margin: 0;
   min-width: 320px;
-  font-size: v.$font-size-base;
+  font-size: f.rem(v.$font-size-base);
   line-height: v.$line-height-base;
-  background: #f3f8f7;
-  color: #10243e;
-  font-family: Inter, Arial, sans-serif;
+  background: v.$color-surface;
+  color: v.$color-text;
+  font-family: v.$font-family-base;
 }

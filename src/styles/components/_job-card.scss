@@ -1,5 +1,6 @@
 @use "../abstracts/variables" as v;
-.job-card { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 0; padding: 18px 24px; height: 174px; border: 1px solid #e8eceb; border-radius: 8px; background: #fff; box-shadow: 0 2px 18px rgba(24,25,28,.03); transition: box-shadow 180ms ease, border-color 180ms ease; }
+@use "../abstracts/functions" as f;
+.job-card { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 0; padding: 18px 24px; height: 174px; border: 1px solid f.blend-color(v.$color-background, v.$color-border, 20%); border-radius: 8px; background: #fff; box-shadow: 0 2px 18px rgba(24,25,28,.03); transition: box-shadow 180ms ease, border-color 180ms ease; }
 .job-card:hover { border-color: v.$color-primary-soft; box-shadow: 0 8px 18px rgba(24,25,28,.08); }
 .job-card__company { color: v.$color-muted; font-size: 14px; line-height: 20px; margin: 0 0 8px; }
 .job-card__title { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }

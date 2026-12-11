@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Apply for the Senior Frontend Engineer position at FlowForge on Job Board.">
+  <meta name="description" content="Apply for a job on Job Board.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -16,21 +16,25 @@
   <%- include('./src/templates/partials/header.ejs', { activePage: 'apply' }) %>
 
   <main class="apply" id="main-content">
-    <a class="page-back" href="./job-details.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back to job details</a>
+    <a class="page-back" href="./jobs.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back to all jobs</a>
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
         <li class="breadcrumbs__item"><a href="./jobs.html" data-i18n="common.jobsCatalog">Jobs Catalog</a></li>
-        <li class="breadcrumbs__item"><a href="./job-details.html" data-i18n="details.title">Senior Frontend Engineer</a></li>
+        <li class="breadcrumbs__item"><a href="./jobs.html" id="apply-job-breadcrumb">Job details</a></li>
         <li class="breadcrumbs__item" aria-current="page" data-i18n="apply.breadcrumb">Application</li>
       </ol>
     </nav>
 
-    <header class="apply__header">
+    <div class="apply__feedback" id="apply-job-feedback">
+      <p id="apply-job-status" class="apply__status" role="status" aria-live="polite">Loading job information...</p>
+      <button class="api-status__retry" id="apply-job-retry" type="button" hidden>Retry loading</button>
+    </div>
+    <header class="apply__header" hidden>
       <h1 class="apply__title" data-i18n="apply.title">Apply for Senior Frontend Engineer</h1><h1 class="apply__mobile-title">Application form</h1>
     </header>
 
-    <div class="apply__layout">
+    <div class="apply__layout" hidden>
       <section class="application" aria-labelledby="application-title">
         <h2 class="application__title" id="application-title" data-i18n="apply.personalInformation">Your personal information</h2>
 
@@ -53,14 +57,14 @@
 
             <div class="application__field">
               <label class="application__label" for="candidate-phone" data-i18n="apply.form.phone">Phone</label>
-              <input class="application__input" id="candidate-phone" name="phone" type="tel" pattern="[+0-9 ()-]{7,20}" maxlength="20"
+              <input class="application__input" id="candidate-phone" name="phone" type="tel" pattern="\+?[0-9\(][0-9 \(\)\-]{5,18}[0-9\)]" title="Enter a phone number with 7 to 15 digits; spaces, parentheses and hyphens are allowed." maxlength="20"
                      autocomplete="tel" placeholder="+1 555 010 1234" required>
             </div>
 
             <div class="application__field">
               <label class="application__label" for="candidate-linkedin" data-i18n="apply.form.linkedin">LinkedIn profile link</label>
               <input class="application__input" id="candidate-linkedin" name="linkedin" type="url" maxlength="200"
-                     placeholder="linkedin.com/in/alexmorgan">
+                     placeholder="https://linkedin.com/in/alexmorgan">
             </div>
             </div>
           </fieldset>
@@ -81,10 +85,8 @@
             </label>
           </div>
 
-          <p class="application__notice" id="application-notice" data-i18n="apply.form.notice">
-            Your application will be saved to the local demo API. Only the CV file name is stored.
-          </p>
-          <button class="application__submit" type="submit" data-i18n="apply.form.submit">Submit my application</button>
+          <button class="application__submit" type="submit" data-i18n="apply.form.submit" disabled>Submit my application</button>
+          <p class="application__notice" id="application-notice" role="status" aria-live="polite"></p>
         </form>
       </section>
 

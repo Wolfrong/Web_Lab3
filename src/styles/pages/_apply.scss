@@ -215,8 +215,7 @@
   background: v.$color-text;
 }
 
-.application__file,
-.application__notice {
+.application__file {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -698,7 +697,24 @@
 }
 
 @mixin api-layout {
-  .application__notice { min-height: 20px; }
+  .apply__feedback[hidden],
+  .apply__header[hidden],
+  .apply__layout[hidden] { display: none !important; }
+  .apply__feedback {
+    width: min(1140px, calc(100% - 32px));
+    margin: 24px auto;
+  }
+  .apply__status, .application__notice {
+    color: v.$color-muted;
+    font: 400 14px/20px Inter, Arial, sans-serif;
+  }
+  .apply__status--error, .application__notice--error { color: #a32b2b; }
+  .application__notice--success { color: #087f76; }
+  .application__notice { margin: 8px 0 0; overflow-wrap: anywhere; }
+  .application__notice:empty { display: none; }
+  .application__submit:disabled { opacity: .65; cursor: not-allowed; }
+  .application:has(.application__notice:not(:empty)) { height: auto; }
+  .apply:has(.application__notice:not(:empty)) { height: auto; padding-bottom: 32px; }
 }
 
 @mixin responsive-mobile {

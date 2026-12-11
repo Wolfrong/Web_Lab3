@@ -25,7 +25,9 @@ export class ItemService {
     try {
       return structuredClone(await request);
     } finally {
-      if (this.pending.get(path) === request) this.pending.delete(path);
+      if (this.pending.get(path) === request) {
+        this.pending.delete(path);
+      }
     }
   }
 
@@ -37,8 +39,8 @@ export class ItemService {
     return this.cachedGet(`${endpoints.jobs}/${encodeURIComponent(id)}`, force);
   }
 
-  companies() {
-    return this.cachedGet(endpoints.companies);
+  companies(force = false) {
+    return this.cachedGet(endpoints.companies, force);
   }
 
   async apply(payload) {

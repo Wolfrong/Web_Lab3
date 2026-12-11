@@ -21,7 +21,9 @@ export class Paginator {
       button.textContent = value === "previous" ? "‹" : value === "next" ? "›" : String(value);
       button.disabled = (value === "previous" && current === 1) || (value === "next" && current === pages);
       button.setAttribute("aria-label", value === "previous" ? "Previous page" : value === "next" ? "Next page" : `Page ${value}`);
-      if (value === current) button.setAttribute("aria-current", "page");
+      if (value === current) {
+        button.setAttribute("aria-current", "page");
+      }
       button.addEventListener("click", () => onPage(value === "previous" ? current - 1 : value === "next" ? current + 1 : value));
       item.append(button);
       list.append(item);

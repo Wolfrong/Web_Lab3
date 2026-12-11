@@ -1,17 +1,19 @@
+import { routeHref } from "../router/HashRouter.js";
+
 const element = (tag, className, content) => {
   const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (content !== undefined) node.textContent = String(content);
+  if (className) {node.className = className;}
+  if (content !== undefined) {node.textContent = String(content);}
   return node;
 };
 
 const daysSincePosting = (dateString) => {
   const posted = new Date(`${dateString}T00:00:00Z`);
-  if (Number.isNaN(posted.getTime())) return "Recently posted";
+  if (Number.isNaN(posted.getTime())) {return "Recently posted";}
   const now = new Date();
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const days = Math.max(0, Math.floor((today - posted.getTime()) / 86400000));
-  if (days === 0) return "Today";
+  if (days === 0) {return "Today";}
   return `${days} ${days === 1 ? "day" : "days"} ago`;
 };
 
@@ -38,10 +40,10 @@ const createLogoPlaceholder = () => {
 };
 
 export class ListView {
-  constructor(container, service, onOpen) {
+  constructor(container, service, getHref = (page, id) => routeHref(page, { id })) {
     this.container = container;
     this.service = service;
-    this.onOpen = onOpen;
+    this.getHref = getHref;
   }
 
   async toggleSaved(job, button) {
@@ -75,13 +77,7 @@ export class ListView {
       const card = element("article", "job-card");
       const title = element("h3", "job-card__title");
       const link = element("a", "", job.title);
-      link.href = this.onOpen ? `#/item/${job.id}` : `./job-details.html#/item/${job.id}`;
-      link.addEventListener("click", (event) => {
-        if (this.onOpen) {
-          event.preventDefault();
-          this.onOpen(job.id);
-        }
-      });
+      link.href = this.getHref("item", job.id);
       title.append(link);
 
       if (variant === "home") {
@@ -125,7 +121,7 @@ export class ListView {
       salaryInfo.append(salary, posted);
       const company = element("p", "job-card__company", `${job.company} · ${job.location} · ${capitalizeLevel(job.level)}`);
       const tags = element("ul", "job-card__tags");
-      for (const value of job.stack || []) tags.append(element("li", "", value));
+      for (const value of job.stack || []) {tags.append(element("li", "", value));}
 
       const save = element("button", "job-card__save");
       save.type = "button";
@@ -141,7 +137,7 @@ export class ListView {
       save.addEventListener("click", () => this.toggleSaved(job, save));
 
       const apply = element("a", "job-card__apply", "Apply");
-      apply.href = `./apply.html#/item/${job.id}`;
+      apply.href = this.getHref("apply", job.id);
       const actions = element("div", "job-card__buttons");
       actions.append(save, apply);
       const body = element("div", "job-card__content");

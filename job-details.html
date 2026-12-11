@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <title>Job Board | Senior Frontend Engineer</title>
+  <title>Job Board | Job Details</title>
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 <body>
@@ -20,12 +20,16 @@
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
         <li class="breadcrumbs__item"><a href="./jobs.html" data-i18n="common.jobsCatalog">Jobs Catalog</a></li>
-        <li class="breadcrumbs__item" aria-current="page" data-i18n="details.title">Senior Frontend Engineer</li>
+        <li class="breadcrumbs__item" aria-current="page">Job details</li>
       </ol>
     </nav>
     <a class="page-back" href="./jobs.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Back to all jobs</a>
     <h1 class="job-details__mobile-title">Details</h1>
-    <header class="job-detail__header">
+    <div class="job-details__feedback" id="job-details-feedback">
+      <p class="job-details__status" id="job-details-status" role="status" aria-live="polite">Loading job details...</p>
+      <button class="api-status__retry" id="job-details-retry" type="button" hidden>Retry loading</button>
+    </div>
+    <header class="job-detail__header" hidden>
       <div class="job-detail__brand-icon" aria-hidden="true"></div>
       <div class="job-detail__summary">
         <h1 class="job-detail__title" id="job-detail-title" data-i18n="details.title">Senior Frontend Engineer</h1>
@@ -35,10 +39,11 @@
           <p class="job-detail__posted">Posted 2 days ago</p>
         </div>
         <ul class="job-detail__skills" aria-label="Tech stack"><li>React</li><li>TypeScript</li><li>OpenGL</li></ul>
+        <p class="job-detail__save-status" role="status" aria-live="polite"></p>
       </div>
       <div class="job-detail__actions"><button class="job-detail__save" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-detail__apply" href="./apply.html">Apply now</a></div>
     </header>
-    <div class="job-details__layout">
+    <div class="job-details__layout" hidden>
       <article class="job-detail" aria-label="Job description">
         <section class="job-detail__section" aria-labelledby="about-role-title">
           <h2 id="about-role-title" data-i18n="details.sections.about.title">About the role</h2>
@@ -91,7 +96,7 @@
         <div class="job-overview__actions"><button class="job-overview__save" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#bookmark"></use></svg><span>Save</span></button><a class="job-overview__apply" href="./apply.html">Apply now</a></div>
       </aside>
     </div>
-    <a class="job-details__bottom-apply" href="./apply.html">Apply now <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
+    <a class="job-details__bottom-apply" hidden href="./apply.html">Apply now <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
   </main>
 
   <%- include('./src/templates/partials/footer.ejs', { activePage: 'details' }) %>

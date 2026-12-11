@@ -122,6 +122,42 @@
   @include grid.col(1);
 }
 
+// Keep the Figma preview height; allow extra rows when all companies are shown.
+.startups.startups--expanded {
+  height: auto;
+  min-height: 312px;
+}
+
+.startups__toggle {
+  background: #fff;
+  cursor: pointer;
+}
+
+.startups__toggle:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.startups__toggle .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.startups__status {
+  margin: 8px 0 0;
+  color: v.$color-muted;
+  font: 400 14px/20px v.$font-family-base;
+}
+
+.startups__status:empty {
+  display: none;
+}
+
+.startups__item h3 a:hover {
+  color: v.$color-primary;
+  text-decoration: underline;
+}
+
 .startups__list {
   @include m.grid-layout(5, 35px);
   margin: 32px 0 0;
@@ -554,7 +590,7 @@
     height: 152px;
   }
 
-  .startups__item:nth-child(n/**/+5) {
+  .startups:not(.startups--expanded) .startups__item:nth-child(n/**/+5) {
     display: none;
   }
 
@@ -889,8 +925,8 @@
   }
 }
 
-.latest-jobs__retry[hidden] { display: none; }
-.latest-jobs__retry {
+.latest-jobs__retry[hidden], .startups__retry[hidden] { display: none; }
+.latest-jobs__retry, .startups__retry {
   margin-top: 12px;
   padding: 8px 16px;
   border: 1px solid #087f76;
