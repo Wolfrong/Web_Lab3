@@ -48,15 +48,6 @@ export class ItemService {
     return data;
   }
 
-  async setLiked(job, liked) {
-    const { data } = await this.client.patch(`${endpoints.jobs}/${encodeURIComponent(job.id)}`, {
-      liked: Boolean(liked),
-      likes: Math.max(0, Number(job.likes || 0) + (liked ? 1 : -1))
-    });
-    this.cache.clear();
-    return data;
-  }
-
   async setSaved(job, saved) {
     const { data } = await this.client.patch(`${endpoints.jobs}/${encodeURIComponent(job.id)}`, {
       saved: Boolean(saved),

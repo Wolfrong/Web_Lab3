@@ -3,35 +3,3 @@
 .container {
   @include m.container(1140px, 0);
 }
-
-.ui-icon {
-  width: 24px;
-  height: 24px;
-  display: inline-block;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.page-back {
-  display: none;
-}
-
-.jobs,.job-details,.apply {
-  background: #f3f8f7;
-}
-
-.jobs > .breadcrumbs,.jobs__header,.jobs__layout,.job-details > .breadcrumbs,.job-detail__header,.job-details__layout,.apply > .breadcrumbs,.apply__header,.apply__layout {
-  width: min(1140px,calc(100% - 32px));
-}
-
-@media (max-width: 767px) {
-  .jobs .jobs__header,.jobs .jobs__layout,.job-details .job-detail__header,.job-details .job-details__layout,.apply .apply__header,.apply .apply__layout {
-    width: 100%;
-    max-width: none;
-  }
-
-}

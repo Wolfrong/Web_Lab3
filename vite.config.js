@@ -29,7 +29,8 @@ function renderEjsPages() {
 }
 
 export default defineConfig(({ command }) => ({
-  base: command === "build" ? "/Web_Lab3/" : "/",
+  // Relative base works on any gh-pages sub-path; override with VITE_BASE=/repo-name/ if needed.
+  base: command === "build" ? (process.env.VITE_BASE ?? "./") : "/",
   plugins: [renderEjsPages()],
   server: { port: 5173, open: true },
   preview: { port: 4173 },

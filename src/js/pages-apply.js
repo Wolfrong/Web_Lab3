@@ -118,7 +118,7 @@ async function loadJob(force = false) {
   const listHref = routeHref("list", { search: location.search });
   breadcrumb.href = listHref;
   back.href = listHref;
-  for (const link of document.querySelectorAll('.breadcrumbs a[data-i18n="common.jobsCatalog"]')) {
+  for (const link of document.querySelectorAll('.breadcrumbs a[href^="./jobs.html"]')) {
     link.href = listHref;
   }
   back.lastChild.textContent = "Back to all jobs";

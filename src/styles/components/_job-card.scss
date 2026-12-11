@@ -1,6 +1,6 @@
 @use "../abstracts/variables" as v;
 @use "../abstracts/functions" as f;
-.job-card { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 0; padding: 18px 24px; height: 174px; border: 1px solid f.blend-color(v.$color-background, v.$color-border, 20%); border-radius: 8px; background: #fff; box-shadow: 0 2px 18px rgba(24,25,28,.03); transition: box-shadow 180ms ease, border-color 180ms ease; }
+.job-card { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 0; padding: 18px 24px; height: 174px; border: 1px solid f.blend-color(v.$color-background, v.$color-border, 20%); border-radius: 8px; background: v.$color-white; box-shadow: 0 2px 18px rgba(24,25,28,.03); transition: box-shadow 180ms ease, border-color 180ms ease; }
 .job-card:hover { border-color: v.$color-primary-soft; box-shadow: 0 8px 18px rgba(24,25,28,.08); }
 .job-card__company { color: v.$color-muted; font-size: 14px; line-height: 20px; margin: 0 0 8px; }
 .job-card__title { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
@@ -9,42 +9,41 @@
 .job-card__tags li { padding: 2px 8px; background: v.$color-surface; color: v.$color-primary; border-radius: 4px; font-size: 12px; line-height: 20px; white-space: nowrap; }
 .job-card__salary { margin: auto 0 0; font-size: 16px; line-height: 24px; font-weight: 700; }
 
-@mixin api-layout {
-  .job-card__save-heart {
-    font-family: Arial, sans-serif;
-    font-size: 27px;
-    font-weight: 400;
-    line-height: 1;
-  }
+// Overrides for markup rendered by the JS views (kept last on purpose).
+.job-card__save-heart {
+  font-family: Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1;
+}
 
-  .job-card__save-count {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 20px;
-  }
+.job-card__save-count {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
 
-  .job-card__save[aria-pressed="true"] .job-card__save-heart {
-    color: #087d73;
-  }
+.job-card__save[aria-pressed="true"] .job-card__save-heart {
+  color: v.$color-banner;
+}
 
-  .job-card__save:focus-visible {
-    outline: 2px solid #087d73;
-    outline-offset: 3px;
-  }
+.job-card__save:focus-visible {
+  outline: 2px solid v.$color-banner;
+  outline-offset: 3px;
+}
 
-  .job-card__save-icon {
-    display: block;
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
-  }
+.job-card__save-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
 
-  .job-card__save[aria-pressed="true"] .job-card__save-icon {
-    fill: #087d73;
-    stroke: #087d73;
-  }
+.job-card__save[aria-pressed="true"] .job-card__save-icon {
+  fill: v.$color-banner;
+  stroke: v.$color-banner;
 }

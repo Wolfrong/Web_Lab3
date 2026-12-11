@@ -7,7 +7,7 @@
   display: block;
   padding: 0;
   margin: 0;
-  background: #fff;
+  background: v.$color-white;
 }
 
 .hero__content {
@@ -22,7 +22,7 @@
   left: 0;
   width: 459px;
   margin: 0;
-  font: 700 48px/56px v.$font-family-heading;
+  @include m.font(700, 48px, 56px, v.$font-family-heading);
   letter-spacing: 0;
 }
 
@@ -32,7 +32,7 @@
   left: 0;
   width: 654px;
   margin: 0;
-  font: 400 18px/28px v.$font-family-base;
+  @include m.font(400, 18px, 28px, v.$font-family-base);
   color: v.$color-muted;
 }
 
@@ -46,13 +46,7 @@
 }
 
 .hero__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @include m.visually-hidden;
 }
 
 .hero__input {
@@ -62,7 +56,7 @@
   border: 1px solid v.$color-border;
   border-radius: 5px;
   color: v.$color-text;
-  background: #fff;
+  background: v.$color-white;
 }
 
 .hero__picture {
@@ -81,7 +75,7 @@
   width: 100%;
   margin: 0;
   padding-inline: max(16px, calc((100% - 1140px)/2));
-  background: #fff;
+  background: v.$color-white;
 }
 
 .categories {
@@ -129,7 +123,7 @@
 }
 
 .startups__toggle {
-  background: #fff;
+  background: v.$color-white;
   cursor: pointer;
 }
 
@@ -146,7 +140,7 @@
 .startups__status {
   margin: 8px 0 0;
   color: v.$color-muted;
-  font: 400 14px/20px v.$font-family-base;
+  @include m.font(400, 14px, 20px, v.$font-family-base);
 }
 
 .startups__status:empty {
@@ -173,7 +167,7 @@
   align-items: center;
   justify-content: start;
   padding-left: max(16px, calc((100% - 1140px)/2));
-  background: #fff;
+  background: v.$color-white;
 }
 
 .hero__button {
@@ -185,9 +179,9 @@
   min-height: 48px;
   border: 1px solid v.$color-banner;
   border-radius: 5px;
-  color: #fff;
+  color: v.$color-white;
   background: v.$color-banner;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .hero__button:hover {
@@ -222,7 +216,7 @@
   font-weight: 700;
   font-size: 16px;
   line-height: 24px;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .categories__item span {
@@ -230,7 +224,7 @@
   color: v.$color-muted;
   font-size: 14px;
   line-height: 20px;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 
@@ -240,16 +234,16 @@
   gap: 0;
   height: 174px;
   padding: 24px;
-  border: 1px solid #a4abbd;
+  border: 1px solid v.$color-border-strong;
   border-radius: 5px;
-  background: #fff;
+  background: v.$color-white;
   box-shadow: none;
 }
 
 .latest-jobs .job-card__title {
   order: 1;
   margin: 0;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .latest-jobs .job-card__salary {
@@ -259,7 +253,7 @@
   align-items: center;
   margin: 8px 0 0;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
   white-space: nowrap;
 }
 
@@ -269,9 +263,9 @@
   min-height: 24px;
   padding: 0 8px;
   border-radius: 3px;
-  background: #fff1ed;
-  color: #d34026;
-  font: 400 12px/20px Inter, Arial, sans-serif;
+  background: v.$color-accent-surface;
+  color: v.$color-accent-dark;
+  @include m.font(400, 12px, 20px);
 }
 
 .latest-jobs .job-card__employer {
@@ -285,21 +279,21 @@
   width: 48px;
   height: 48px;
   border-radius: 4px;
-  background: #a4abbd;
+  background: v.$color-border-strong;
   flex: none;
 }
 
 .latest-jobs .job-card__employer strong {
   display: block;
   color: v.$color-text;
-  font: 600 16px/20px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 20px);
 }
 
 .latest-jobs .job-card__employer span:not(.job-card__employer-logo) {
   display: block;
   margin-top: 4px;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .latest-jobs .job-card__save {
@@ -310,7 +304,7 @@
   padding: 0;
   margin-left: auto;
   border: 0;
-  color: #a4abbd;
+  color: v.$color-border-strong;
   background: none;
   cursor: pointer;
 }
@@ -323,9 +317,9 @@
 .startups__item {
   min-width: 0;
   height: 184px;
-  border: 1px solid #a4abbd;
+  border: 1px solid v.$color-border-strong;
   border-radius: 8px;
-  background: #fff;
+  background: v.$color-white;
   box-shadow: 0 2px 18px rgba(24,25,28,.03);
 }
 
@@ -347,8 +341,8 @@
   height: 56px;
   margin: 0 0 16px;
   border-radius: 4px;
-  background: #a4abbd;
-  color: #fff;
+  background: v.$color-border-strong;
+  color: v.$color-white;
 }
 
 .startups__logo .ui-icon {
@@ -361,7 +355,7 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .startups__item p {
@@ -369,7 +363,7 @@
   font-size: 14px;
   line-height: 20px;
   margin-top: 8px;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .job-banner {
@@ -389,35 +383,33 @@
   font-size: 40px;
   line-height: 48px;
   font-weight: 700;
-  color: #fff;
-  font: 700 40px/48px Inter, Arial, sans-serif;
+  color: v.$color-white;
+  @include m.font(700, 40px, 48px);
 }
 
 .job-banner__description {
   font-size: 16px;
   line-height: 24px;
   margin: 16px 0 0;
-  color: #fff;
-  font: 400 16px/24px Inter, Arial, sans-serif;
+  color: v.$color-white;
+  @include m.font(400, 16px, 24px);
 }
 
 .job-banner__link {
   margin-top: 16px;
-  border-color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  border-color: v.$color-white;
+  @include m.inline-flex-center;
   width: 95px;
   height: 44px;
   padding: 0;
   border: 0;
   border-radius: 4px;
-  background: #fff;
+  background: v.$color-white;
   color: v.$color-banner;
-  font: 600 14px/20px Inter, Arial, sans-serif;
+  @include m.font(600, 14px, 20px);
 }
 
-@media (min-width:768px) and (max-width:1199px) {
+@include m.respond(tablet-wide) {
   .hero {
     height: auto;
     min-height: 450px;
@@ -476,7 +468,7 @@
   }
 
 }
-@media (max-width:767px) {
+@include m.respond(below-tablet) {
   .hero {
     display: block;
     position: relative;
@@ -491,7 +483,7 @@
 
   .hero__title {
     width: min(317px,100%);
-    font:700 48px/48px v.$font-family-base;
+    @include m.font(700, 48px, 48px, v.$font-family-base);
     top: 0;
   }
 
@@ -636,7 +628,7 @@
   }
 
 }
-@media (min-width: 768px) and (max-width: 1279px) {
+@include m.respond(tablet) {
   .hero {
     width: 100%;
   }
@@ -646,7 +638,7 @@
   }
 
 }
-@media (max-width: 767px) {
+@include m.respond(below-tablet) {
   .hero {
     background: v.$color-surface;
   }
@@ -764,180 +756,25 @@
   }
 
   .home .cta {
-  background-color: #fff;
+  background-color: v.$color-white;
   }
 
 }
 
-@mixin api-layout {
-  .latest-jobs:has(#home-jobs-status) {
-    height: auto;
-    min-height: 698px;
-  }
-
-  .latest-jobs:has(#home-jobs-status) .latest-jobs__list {
-    height: auto;
-  }
-
-  .latest-jobs .job-card--home {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-width: 0;
-    height: 174px;
-    min-height: 174px;
-    gap: 0;
-    padding: 24px;
-    border: 1px solid #a4abbd;
-    border-radius: 5px;
-    background: #fff;
-    box-shadow: none;
-  }
-
-  .latest-jobs .job-card--home .job-card__title {
-    font: 400 16px/24px Inter, Arial, sans-serif;
-    margin: 0 0 8px;
-    color: v.$color-text;
-    overflow-wrap: anywhere;
-  }
-
-  .latest-jobs .job-card--home .job-card__salary-row {
-    order: 2;
-    @include m.flex-center(8px);
-    min-width: 0;
-    margin: 8px 0 0;
-  }
-
-  .latest-jobs .job-card--home .job-card__contract {
-    flex: none;
-    min-height: 24px;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 8px;
-    border-radius: 3px;
-    background: #fff1ed;
-    color: #b42318;
-    font: 400 12px/20px Inter, Arial, sans-serif;
-    white-space: nowrap;
-  }
-
-  .latest-jobs .job-card--home .job-card__salary {
-    display: inline;
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-    color: v.$color-muted;
-    font: 400 14px/20px Inter, Arial, sans-serif;
-    white-space: nowrap;
-  }
-
-  .latest-jobs .job-card--home .job-card__employer {
-    @include m.flex-center(12px);
-    width: 100%;
-    min-height: 48px;
-    margin: auto 0 0;
-  }
-
-  .latest-jobs .job-card--home .job-card__employer-logo {
-    display: block;
-    flex: 0 0 48px;
-    width: 48px;
-    height: 48px;
-    background: #a4abbd;
-    border-radius: 4px;
-  }
-
-  .latest-jobs .job-card--home .job-card__employer-details {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .latest-jobs .job-card--home .job-card__employer-name {
-    display: block;
-    color: v.$color-text;
-    font: 600 16px/20px Inter, Arial, sans-serif;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .latest-jobs .job-card--home .job-card__employer-location {
-    display: block;
-    margin: 0;
-    color: v.$color-muted;
-    font: 400 14px/20px Inter, Arial, sans-serif;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .latest-jobs .job-card--home .job-card__save {
-    display: grid;
-    place-items: center;
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
-    margin: 0 0 0 auto;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: #a4abbd;
-    cursor: pointer;
-  }
-
-  .latest-jobs .job-card--home .job-card__save-icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  @media (max-width: 767px) {
-    .latest-jobs .job-card--home {
-      height: 174px;
-      min-height: 174px;
-      padding: 16px;
-    }
-
-    .latest-jobs .job-card--home .job-card__title {
-      font-size: 14px;
-      line-height: 20px;
-    }
-
-    .latest-jobs .job-card--home .job-card__salary {
-      font-size: 12px;
-      line-height: 18px;
-    }
-
-    .latest-jobs .job-card--home .job-card__employer-logo {
-      flex-basis: 44px;
-      width: 44px;
-      height: 44px;
-    }
-
-    .latest-jobs .job-card--home .job-card__employer-name {
-      font-size: 14px;
-    }
-
-    .latest-jobs .job-card--home .job-card__employer-location {
-      font-size: 12px;
-    }
-  }
-}
 
 .latest-jobs__retry[hidden], .startups__retry[hidden] { display: none; }
 .latest-jobs__retry, .startups__retry {
   margin-top: 12px;
   padding: 8px 16px;
-  border: 1px solid #087f76;
+  border: 1px solid v.$color-primary-strong;
   border-radius: 6px;
-  background: #fff;
-  color: #087f76;
-  font: 600 14px/20px Inter, Arial, sans-serif;
+  background: v.$color-white;
+  color: v.$color-primary-strong;
+  @include m.font(600, 14px, 20px);
   cursor: pointer;
 }
 
-@mixin responsive-tablet {
+@include m.respond(tablet) {
   .home .hero {
     height: auto;
     min-height: 450px;
@@ -1005,7 +842,7 @@
   }
 }
 
-@mixin responsive-compact-tablet {
+@include m.respond(tablet-narrow) {
   .home .hero {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1019,7 +856,7 @@
   }
 }
 
-@mixin responsive-mobile {
+@include m.respond(below-tablet) {
   .home .hero {
     height: auto;
     min-height: 404px;
@@ -1046,7 +883,7 @@
   }
 }
 
-@mixin responsive-small-mobile {
+@include m.respond(small-mobile) {
   .home .hero__title {
     font-size: 40px;
     line-height: 44px;
@@ -1055,5 +892,160 @@
   .home .hero__description {
     font-size: 16px;
     line-height: 24px;
+  }
+}
+
+// Overrides for markup rendered by the JS views (kept last on purpose).
+.latest-jobs:has(#home-jobs-status) {
+  height: auto;
+  min-height: 698px;
+}
+
+.latest-jobs:has(#home-jobs-status) .latest-jobs__list {
+  height: auto;
+}
+
+.latest-jobs .job-card--home {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 174px;
+  min-height: 174px;
+  gap: 0;
+  padding: 24px;
+  border: 1px solid v.$color-border-strong;
+  border-radius: 5px;
+  background: v.$color-white;
+  box-shadow: none;
+}
+
+.latest-jobs .job-card--home .job-card__title {
+  @include m.font(400, 16px, 24px);
+  margin: 0 0 8px;
+  color: v.$color-text;
+  overflow-wrap: anywhere;
+}
+
+.latest-jobs .job-card--home .job-card__salary-row {
+  order: 2;
+  @include m.flex-center(8px);
+  min-width: 0;
+  margin: 8px 0 0;
+}
+
+.latest-jobs .job-card--home .job-card__contract {
+  flex: none;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: v.$color-accent-surface;
+  color: v.$color-danger;
+  @include m.font(400, 12px, 20px);
+  white-space: nowrap;
+}
+
+.latest-jobs .job-card--home .job-card__salary {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: v.$color-muted;
+  @include m.font(400, 14px, 20px);
+  white-space: nowrap;
+}
+
+.latest-jobs .job-card--home .job-card__employer {
+  @include m.flex-center(12px);
+  width: 100%;
+  min-height: 48px;
+  margin: auto 0 0;
+}
+
+.latest-jobs .job-card--home .job-card__employer-logo {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  background: v.$color-border-strong;
+  border-radius: 4px;
+}
+
+.latest-jobs .job-card--home .job-card__employer-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.latest-jobs .job-card--home .job-card__employer-name {
+  display: block;
+  color: v.$color-text;
+  @include m.font(600, 16px, 20px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.latest-jobs .job-card--home .job-card__employer-location {
+  display: block;
+  margin: 0;
+  color: v.$color-muted;
+  @include m.font(400, 14px, 20px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.latest-jobs .job-card--home .job-card__save {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: v.$color-border-strong;
+  cursor: pointer;
+}
+
+.latest-jobs .job-card--home .job-card__save-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@include m.respond(below-tablet) {
+  .latest-jobs .job-card--home {
+    height: 174px;
+    min-height: 174px;
+    padding: 16px;
+  }
+
+  .latest-jobs .job-card--home .job-card__title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .latest-jobs .job-card--home .job-card__salary {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-logo {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-name {
+    font-size: 14px;
+  }
+
+  .latest-jobs .job-card--home .job-card__employer-location {
+    font-size: 12px;
   }
 }

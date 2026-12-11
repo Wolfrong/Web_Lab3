@@ -1,3 +1,4 @@
+@use "../abstracts/variables" as v;
 @media print {
   @page {
     margin: 15mm;
@@ -6,8 +7,8 @@
   html,
   body {
     min-width: 0;
-    background: #fff;
-    color: #000;
+    background: v.$color-white;
+    color: v.$color-black;
   }
 
   body {
@@ -24,7 +25,7 @@
   }
 
   a {
-    color: #000;
+    color: v.$color-black;
     text-decoration: underline;
   }
 
@@ -50,7 +51,7 @@
   .job-overview,
   .application,
   .apply-sidebar {
-    background: #fff !important;
+    background: v.$color-white !important;
     border-color: #bbb;
   }
 

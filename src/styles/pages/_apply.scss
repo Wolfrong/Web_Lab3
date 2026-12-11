@@ -21,7 +21,7 @@
 }
 
 .apply__title {
-  font: 700 40px/48px Inter, Arial, sans-serif;
+  @include m.font(700, 40px, 48px);
   color: v.$color-text;
 }
 
@@ -40,8 +40,8 @@
 .application,
 .apply-sidebar__job,
 .hiring-process {
-  border: 1px solid #a4abbd;
-  background: #fff;
+  border: 1px solid v.$color-border-strong;
+  background: v.$color-white;
   box-shadow: 0 2px 18px rgb(24 25 28 / 3%);
 }
 
@@ -86,7 +86,7 @@
   padding: 0;
   margin: 0;
   color: v.$color-text;
-  font: 700 18px/28px Inter, Arial, sans-serif;
+  @include m.font(700, 18px, 28px);
 }
 
 .application__group > .application__legend {
@@ -108,7 +108,7 @@
   display: block;
   height: 24px;
   color: v.$color-text;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  @include m.font(600, 16px, 24px);
 }
 
 .application__input {
@@ -116,11 +116,11 @@
   height: 55px;
   flex: 0 0 55px;
   padding: 0 24px;
-  border: 1px solid #a4abbd;
+  border: 1px solid v.$color-border-strong;
   border-radius: 5px;
   background: white;
   color: v.$color-text;
-  font: 400 16px/24px Inter, Arial, sans-serif;
+  @include m.font(400, 16px, 24px);
 }
 
 .application__input::placeholder {
@@ -166,7 +166,7 @@
     repeating-linear-gradient(90deg, v.$color-muted 0 8px, transparent 8px 16px) bottom / 100% 1px no-repeat,
     repeating-linear-gradient(0deg, v.$color-muted 0 8px, transparent 8px 16px) left / 1px 100% no-repeat,
     repeating-linear-gradient(0deg, v.$color-muted 0 8px, transparent 8px 16px) right / 1px 100% no-repeat,
-    #fff;
+    v.$color-white;
   color: v.$color-text;
   text-align: center;
   cursor: pointer;
@@ -180,11 +180,11 @@
 }
 
 .application__dropzone strong {
-  font: 500 14px/20px Inter, Arial, sans-serif;
+  @include m.font(500, 14px, 20px);
 }
 
 .application__dropzone span {
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .application__browse-text {
@@ -203,11 +203,11 @@
   justify-content: center;
   width: 338px;
   height: 55px;
-  border: 1px solid #092c4c;
+  border: 1px solid v.$color-navy;
   border-radius: 5px;
-  background: #092c4c;
-  color: #fff;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  background: v.$color-navy;
+  color: v.$color-white;
+  @include m.font(600, 16px, 24px);
   cursor: pointer;
 }
 
@@ -234,7 +234,7 @@
   max-width: 100%;
   height: 24px;
   color: v.$color-text;
-  font: 400 16px/24px Inter, Arial, sans-serif;
+  @include m.font(400, 16px, 24px);
 }
 
 .application__consent-label input {
@@ -246,9 +246,7 @@
 }
 
 .application__submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include m.inline-flex-center;
   width: 245px;
   height: 44px;
   margin-top: 16px;
@@ -256,8 +254,8 @@
   border: 1px solid v.$color-banner;
   border-radius: 5px;
   background: v.$color-banner;
-  color: #fff;
-  font: 600 16px/24px Inter, Arial, sans-serif;
+  color: v.$color-white;
+  @include m.font(600, 16px, 24px);
 }
 
 .apply-sidebar {
@@ -303,13 +301,13 @@
 .apply-sidebar__job-title {
   width: 236px;
   color: v.$color-text;
-  font: 700 18px/28px Inter, Arial, sans-serif;
+  @include m.font(700, 18px, 28px);
 }
 
 .apply-sidebar__company {
   margin-top: 8px;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .apply-sidebar__skills {
@@ -329,9 +327,9 @@
   height: 24px;
   padding: 0 8px;
   border-radius: 3px;
-  background: #fff1ed;
-  color: #d34026;
-  font: 500 12px/16px Inter, Arial, sans-serif;
+  background: v.$color-accent-surface;
+  color: v.$color-accent-dark;
+  @include m.font(500, 12px, 16px);
 }
 
 .apply-sidebar__back {
@@ -346,13 +344,13 @@
 }
 
 .hiring-process__title {
-  font: 700 18px/28px Inter, Arial, sans-serif;
+  @include m.font(700, 18px, 28px);
 }
 
 .hiring-process__description {
   margin-top: 10px;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
 .hiring-process__list {
@@ -361,7 +359,7 @@
   gap: 16px;
   margin: 16px 0 0;
   padding: 16px 0 0;
-  border-top: 1px solid #a4abbd;
+  border-top: 1px solid v.$color-border-strong;
   list-style: none;
   counter-reset: hiring;
 }
@@ -390,8 +388,8 @@
   height: 44px;
   border-radius: 50%;
   background: v.$color-accent;
-  color: #fff;
-  font: 700 16px/24px Inter, Arial, sans-serif;
+  color: v.$color-white;
+  @include m.font(700, 16px, 24px);
   content: counter(hiring);
 }
 
@@ -401,16 +399,16 @@
 
 .hiring-process__step h3 {
   color: v.$color-text;
-  font: 700 16px/24px Inter, Arial, sans-serif;
+  @include m.font(700, 16px, 24px);
 }
 
 .hiring-process__step p {
   margin-top: 0;
   color: v.$color-muted;
-  font: 400 14px/20px Inter, Arial, sans-serif;
+  @include m.font(400, 14px, 20px);
 }
 
-@media (min-width: 768px) and (max-width: 1279px) {
+@include m.respond(tablet) {
   .apply {
     height: auto;
     min-height: 997px;
@@ -468,7 +466,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@include m.respond(below-tablet) {
   .apply {
     height: 1630px;
     padding: 32px 16px 0;
@@ -485,7 +483,7 @@
     gap: 4px;
     border: 0;
     color: v.$color-primary;
-    font: 400 14px/20px Inter, Arial, sans-serif;
+    @include m.font(400, 14px, 20px);
     white-space: nowrap;
   }
 
@@ -508,7 +506,7 @@
   .apply__mobile-title {
     display: block;
     color: v.$color-text;
-    font: 700 40px/48px Inter, Arial, sans-serif;
+    @include m.font(700, 40px, 48px);
     white-space: nowrap;
   }
 
@@ -546,7 +544,7 @@
 
   .apply-sidebar__job-title {
     width: calc(100% - 84px);
-    font: 700 18px/28px Inter, Arial, sans-serif;
+    @include m.font(700, 18px, 28px);
   }
 
   .apply-sidebar__company {
@@ -672,7 +670,7 @@
   }
 }
 
-@media (max-width: 359px) {
+@include m.respond(small-mobile) {
   .apply__mobile-title {
     font-size: 35px;
   }
@@ -696,28 +694,8 @@
   }
 }
 
-@mixin api-layout {
-  .apply__feedback[hidden],
-  .apply__header[hidden],
-  .apply__layout[hidden] { display: none !important; }
-  .apply__feedback {
-    width: min(1140px, calc(100% - 32px));
-    margin: 24px auto;
-  }
-  .apply__status, .application__notice {
-    color: v.$color-muted;
-    font: 400 14px/20px Inter, Arial, sans-serif;
-  }
-  .apply__status--error, .application__notice--error { color: #a32b2b; }
-  .application__notice--success { color: #087f76; }
-  .application__notice { margin: 8px 0 0; overflow-wrap: anywhere; }
-  .application__notice:empty { display: none; }
-  .application__submit:disabled { opacity: .65; cursor: not-allowed; }
-  .application:has(.application__notice:not(:empty)) { height: auto; }
-  .apply:has(.application__notice:not(:empty)) { height: auto; padding-bottom: 32px; }
-}
 
-@mixin responsive-mobile {
+@include m.respond(below-tablet) {
   .apply {
     height: auto;
     min-height: 1630px;
@@ -768,3 +746,23 @@
     max-width: 100%;
   }
 }
+
+// Overrides for markup rendered by the JS views (kept last on purpose).
+.apply__feedback[hidden],
+.apply__header[hidden],
+.apply__layout[hidden] { display: none !important; }
+.apply__feedback {
+  width: min(1140px, calc(100% - 32px));
+  margin: 24px auto;
+}
+.apply__status, .application__notice {
+  color: v.$color-muted;
+  @include m.font(400, 14px, 20px);
+}
+.apply__status--error, .application__notice--error { color: v.$color-danger-dark; }
+.application__notice--success { color: v.$color-primary-strong; }
+.application__notice { margin: 8px 0 0; overflow-wrap: anywhere; }
+.application__notice:empty { display: none; }
+.application__submit:disabled { opacity: .65; cursor: not-allowed; }
+.application:has(.application__notice:not(:empty)) { height: auto; }
+.apply:has(.application__notice:not(:empty)) { height: auto; padding-bottom: 32px; }

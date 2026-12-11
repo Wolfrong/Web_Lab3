@@ -11,31 +11,31 @@
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="common.skipToMain">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <%- include('./src/templates/partials/header.ejs', { activePage: 'jobs' }) %>
 
-  <main class="jobs" id="main-content">
+  <main class="jobs jobs--api" id="main-content">
     <a class="page-back" href="./index.html"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#back"></use></svg>Home</a>
-    <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol class="breadcrumbs__list">
-        <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
-        <li class="breadcrumbs__item" aria-current="page" data-i18n="common.jobsCatalog">Jobs Catalog</li>
+        <li class="breadcrumbs__item"><a href="./index.html">Home</a></li>
+        <li class="breadcrumbs__item" aria-current="page">Jobs Catalog</li>
       </ol>
     </nav>
 
     <header class="jobs__header">
-      <h1 class="jobs__title" data-i18n="jobs.title">Jobs</h1>
+      <h1 class="jobs__title">Jobs</h1>
     </header>
 
     <div class="jobs__layout">
       <aside class="job-filters" aria-labelledby="job-filters-title">
-        <div class="job-filters__header"><h2 class="job-filters__title" id="job-filters-title" data-i18n="jobs.filters.title">Filters</h2><button class="job-filters__clear" type="reset" form="job-filters-form" data-i18n="jobs.filters.clear">Clear all</button></div>
+        <div class="job-filters__header"><h2 class="job-filters__title" id="job-filters-title">Filters</h2><button class="job-filters__clear" type="reset" form="job-filters-form">Clear all</button></div>
         <button class="job-filters__toggle" type="button" aria-controls="job-filters-form" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#filter"></use></svg><span>Filters</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#chevron"></use></svg></button>
 
-        <form class="job-filters__form" id="job-filters-form" aria-label="Job filters" data-i18n-aria-label="jobs.filters.aria">
+        <form class="job-filters__form" id="job-filters-form" aria-label="Job filters">
           <fieldset class="job-filters__group">
-            <legend class="job-filters__legend" data-i18n="jobs.filters.category">Category</legend>
+            <legend class="job-filters__legend">Category</legend>
             <label class="job-filters__option"><input type="checkbox" name="category" value="design"> <span>Design</span></label>
             <label class="job-filters__option"><input type="checkbox" name="category" value="programming"> <span>Programming</span></label>
             <label class="job-filters__option"><input type="checkbox" name="category" value="marketing"> <span>Marketing</span></label>
@@ -47,22 +47,22 @@
           </fieldset>
 
           <fieldset class="job-filters__group">
-            <legend class="job-filters__legend" data-i18n="jobs.filters.workType">Work type</legend>
-            <label class="job-filters__option"><input type="checkbox" name="workType" value="remote"> <span data-i18n="jobs.filters.values.remote">Remote</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="workType" value="hybrid"> <span data-i18n="jobs.filters.values.hybrid">Hybrid</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="workType" value="on-site"> <span data-i18n="jobs.filters.values.onsite">On-site</span></label>
+            <legend class="job-filters__legend">Work type</legend>
+            <label class="job-filters__option"><input type="checkbox" name="workType" value="remote"> <span>Remote</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="workType" value="hybrid"> <span>Hybrid</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="workType" value="on-site"> <span>On-site</span></label>
           </fieldset>
 
           <fieldset class="job-filters__group">
-            <legend class="job-filters__legend" data-i18n="jobs.filters.level">Level</legend>
-            <label class="job-filters__option"><input type="checkbox" name="level" value="junior"> <span data-i18n="jobs.filters.values.junior">Junior</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="level" value="middle"> <span data-i18n="jobs.filters.values.middle">Middle</span></label>
-            <label class="job-filters__option"><input type="checkbox" name="level" value="senior"> <span data-i18n="jobs.filters.values.senior">Senior</span></label>
+            <legend class="job-filters__legend">Level</legend>
+            <label class="job-filters__option"><input type="checkbox" name="level" value="junior"> <span>Junior</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="level" value="middle"> <span>Middle</span></label>
+            <label class="job-filters__option"><input type="checkbox" name="level" value="senior"> <span>Senior</span></label>
           </fieldset>
 
           <div class="job-filters__actions">
-            <button class="job-filters__apply" type="submit" data-i18n="jobs.filters.apply">Apply filters</button>
-            <button class="job-filters__reset" type="reset" data-i18n="jobs.filters.clear">Clear all</button>
+            <button class="job-filters__apply" type="submit">Apply filters</button>
+            <button class="job-filters__reset" type="reset">Clear all</button>
           </div>
         </form>
       </aside>
@@ -70,7 +70,7 @@
       <section class="job-results" id="job-results" aria-labelledby="job-results-title">
         <div class="job-results__chips" aria-label="Selected filters"></div>
         <header class="job-results__header">
-          <h2 class="job-results__title" id="job-results-title" data-i18n="jobs.results.title">Available jobs</h2>
+          <h2 class="job-results__title" id="job-results-title">Available jobs</h2>
         </header>
 
         <div class="job-results__toolbar"><label class="job-results__search-label" for="jobs-search">Search <input id="jobs-search" type="search" name="search" placeholder="Search jobs" autocomplete="off" aria-label="Search jobs by title, company, location or skill" maxlength="100"></label><label for="jobs-sort">Sort <select id="jobs-sort"><option value="newest">Newest</option><option value="salary-high">Highest salary</option><option value="salary-low">Lowest salary</option><option value="title">Job title</option></select></label></div>

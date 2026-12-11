@@ -43,7 +43,6 @@ async function init(force = false) {
     document.title = `${job.title} | Job Board`;
     if (breadcrumb) {
       breadcrumb.textContent = job.title;
-      breadcrumb.removeAttribute("data-i18n");
     }
     document.querySelector(".job-detail__company").textContent = job.company;
     const posted = document.querySelector(".job-detail__posted");
@@ -65,7 +64,6 @@ async function init(force = false) {
     const [aboutSection, responsibilitiesSection, requirementsSection, niceToHaveSection, benefitsSection] = sections;
     const about = aboutSection.querySelector("p");
     about.textContent = job.description || "No description is available for this position.";
-    about.removeAttribute("data-i18n");
 
     const showList = (section, values) => {
       const list = section.querySelector("ul");

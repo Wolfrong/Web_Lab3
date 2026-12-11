@@ -1,3 +1,4 @@
+@use "../abstracts/mixins" as m;
 @use "../abstracts/variables" as v;
 
 .site-nav__item a {
@@ -24,7 +25,7 @@
   position: relative;
   z-index: 20;
   height: 80px;
-  background: #f3f8f7;
+  background: v.$color-surface;
   box-shadow: 0 4px 10px rgba(0,0,0,.2);
 }
 
@@ -48,7 +49,7 @@
   position: relative;
   gap: 16px;
   white-space: nowrap;
-  font: 700 16px/24px Inter, Arial, sans-serif;
+  @include m.font(700, 16px, 24px);
 }
 
 .site-nav__logo::before {
@@ -66,15 +67,13 @@
 .site-nav__list {
   display: flex;
   align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  @include m.list-reset;
   margin-left: 80px;
   gap: 40px;
 }
 
 .site-nav__item a[aria-current="page"] {
-  color: #10243e;
+  color: v.$color-text;
   border-bottom: 0;
 }
 
@@ -82,7 +81,7 @@
   color: #0e9488;
 }
 
-@media (max-width: 767px) {
+@include m.respond(below-tablet) {
   .site-nav__mobile-menu summary {
     display: grid;
     place-items: center;
@@ -114,7 +113,7 @@
     border: 1px solid v.$color-border;
     border-radius: 8px;
     box-shadow: 0 8px 24px #10243e1c;
-    background: #fff;
+    background: v.$color-white;
   }
 
   .site-nav__mobile-list a {
@@ -162,7 +161,7 @@
   }
 
 }
-@media (min-width: 768px) and (max-width: 1279px) {
+@include m.respond(tablet) {
   .site-nav__list {
     margin-left: auto;
   }

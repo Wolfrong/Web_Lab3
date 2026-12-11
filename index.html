@@ -11,19 +11,19 @@
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="common.skipToMain">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <%- include('./src/templates/partials/header.ejs', { activePage: 'home' }) %>
 
   <main class="home" id="main-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__content">
-        <h1 class="hero__title" id="hero-title" data-i18n="home.hero.title">Find your next job at an IT startup</h1>
-        <p class="hero__description" data-i18n="home.hero.description">
+        <h1 class="hero__title" id="hero-title">Find your next job at an IT startup</h1>
+        <p class="hero__description">
           Discover roles at IT startups. Find your next opportunity in design,
           engineering, and product.
         </p>
-        <div class="hero__search"><a class="hero__button" href="./jobs.html" data-i18n="home.search.submit">Start searching</a></div>
+        <div class="hero__search"><a class="hero__button" href="./jobs.html">Start searching</a></div>
       </div>
       <picture class="hero__picture">
         <source type="image/webp"
@@ -34,32 +34,32 @@
              srcset="./images/illustration-446.webp 446w, ./images/illustration-892.webp 892w"
              sizes="(max-width: 768px) 100vw, 446px"
              width="446" height="346"
-             alt="Person working on a laptop at a desk" data-i18n-alt="home.hero.imageAlt">
+             alt="Person working on a laptop at a desk">
       </picture>
     </section>
 
     <section class="categories" id="categories" aria-labelledby="categories-title">
       <header class="section-heading">
-        <h2 class="section-heading__title" id="categories-title" data-i18n="home.categories.title">Popular category</h2>
-        <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
+        <h2 class="section-heading__title" id="categories-title">Popular category</h2>
+        <a class="section-heading__link" href="./jobs.html">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
       <ul class="categories__list">
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#design"></use></svg><a href="./jobs.html?categories=design" data-i18n="home.categories.design">Design</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#code"></use></svg><a href="./jobs.html?categories=programming" data-i18n="home.categories.programming">Programming</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#marketing"></use></svg><a href="./jobs.html?categories=marketing" data-i18n="home.categories.marketing">Marketing</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#animation"></use></svg><a href="./jobs.html?categories=animation" data-i18n="home.categories.animation">Animation</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#music"></use></svg><a href="./jobs.html?categories=music-audio" data-i18n="home.categories.musicAudio">Music &amp; Audio</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#finance"></use></svg><a href="./jobs.html?categories=finance" data-i18n="home.categories.finance">Finance</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#social"></use></svg><a href="./jobs.html?categories=social" data-i18n="home.categories.social">Social</a><span>Loading...</span></li>
-        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#science"></use></svg><a href="./jobs.html?categories=data-science" data-i18n="home.categories.dataScience">Data Science</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#design"></use></svg><a href="./jobs.html?categories=design">Design</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#code"></use></svg><a href="./jobs.html?categories=programming">Programming</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#marketing"></use></svg><a href="./jobs.html?categories=marketing">Marketing</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#animation"></use></svg><a href="./jobs.html?categories=animation">Animation</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#music"></use></svg><a href="./jobs.html?categories=music-audio">Music &amp; Audio</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#finance"></use></svg><a href="./jobs.html?categories=finance">Finance</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#social"></use></svg><a href="./jobs.html?categories=social">Social</a><span>Loading...</span></li>
+        <li class="categories__item"><svg class="categories__icon ui-icon" aria-hidden="true"><use href="./images/icons.svg#science"></use></svg><a href="./jobs.html?categories=data-science">Data Science</a><span>Loading...</span></li>
       </ul>
       <a class="section-heading__link-mobile" href="./jobs.html">View All</a>
     </section>
 
     <section class="latest-jobs" id="latest-jobs" aria-labelledby="latest-jobs-title">
       <header class="section-heading">
-        <h2 class="section-heading__title" id="latest-jobs-title" data-i18n="home.latestJobs.title">Latest jobs</h2>
-        <a class="section-heading__link" href="./jobs.html" data-i18n="common.viewAll">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
+        <h2 class="section-heading__title" id="latest-jobs-title">Latest jobs</h2>
+        <a class="section-heading__link" href="./jobs.html">View All <svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></a>
       </header>
       <p class="api-status" id="home-jobs-status" role="status" aria-live="polite"></p>
       <div class="latest-jobs__list">
@@ -70,7 +70,7 @@
 
     <section class="startups" id="startups-hiring" aria-labelledby="startups-title">
       <header class="section-heading">
-        <h2 class="section-heading__title" id="startups-title" data-i18n="home.startups.title">Startups hiring</h2>
+        <h2 class="section-heading__title" id="startups-title">Startups hiring</h2>
         <button class="section-heading__link startups__toggle" type="button" aria-controls="startups-list" aria-expanded="false" disabled><span>View All</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></button>
       </header>
       <p class="startups__status" id="home-startups-status" role="status" aria-live="polite"></p>
@@ -79,9 +79,9 @@
       <button class="section-heading__link-mobile startups__toggle" type="button" aria-controls="startups-list" aria-expanded="false" disabled><span>View All</span><svg class="ui-icon" aria-hidden="true"><use href="./images/icons.svg#arrow"></use></svg></button>
     </section>
     <aside class="job-banner" aria-labelledby="job-banner-title">
-      <h2 class="job-banner__title" id="job-banner-title" data-i18n="home.banner.title">Looking for a job in a startup?</h2>
-      <p class="job-banner__description" data-i18n="home.banner.description">Apply for a job in 5 minutes and reach the IT realms.</p>
-      <a class="job-banner__link" href="./jobs.html" data-i18n="home.banner.findJob">Find job</a>
+      <h2 class="job-banner__title" id="job-banner-title">Looking for a job in a startup?</h2>
+      <p class="job-banner__description">Apply for a job in 5 minutes and reach the IT realms.</p>
+      <a class="job-banner__link" href="./jobs.html">Find job</a>
     </aside>
 
   </main>

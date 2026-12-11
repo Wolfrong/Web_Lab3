@@ -1,5 +1,10 @@
 @use "variables" as v;
+@use "functions" as f;
 @use "grid-system" as grid;
+
+// ---------------------------------------------------------------------------
+// Layout helpers
+// ---------------------------------------------------------------------------
 
 @mixin container($max: v.$container-width, $gutter: v.$space-4) {
   @include grid.container($max, $gutter);
@@ -19,11 +24,28 @@
   gap: $gap;
 }
 
+@mixin flex-row-center {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin inline-flex-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @mixin grid-layout($columns: 1, $gap: v.$space-4) {
   display: grid;
   grid-template-columns: repeat($columns, minmax(0, 1fr));
   gap: $gap;
 }
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
 
 @mixin text-style($size: v.$font-size-base, $weight: 400, $line-height: v.$line-height-base) {
   font-size: $size;
@@ -31,9 +53,70 @@
   font-weight: $weight;
 }
 
+// `font` shorthand with px input converted to rem: font(700, 18px, 28px)
+@mixin font($weight, $size, $line-height, $family: v.$font-family-base) {
+  font: $weight #{f.rem($size)}/#{f.rem($line-height)} $family;
+}
+
+// ---------------------------------------------------------------------------
+// Resets and accessibility
+// ---------------------------------------------------------------------------
+
+@mixin list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Breakpoints: mobile 360-390 / tablet 768 / desktop 1280.
+// tablet-* are sub-ranges of the tablet layout (768 .. <1280) used for fine tuning.
+// ---------------------------------------------------------------------------
+
 @mixin respond($breakpoint) {
-  @if $breakpoint == mobile {
+  @if $breakpoint == small-mobile {
+    @media (max-width: (v.$breakpoint-mobile-min - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == mobile {
     @media (min-width: v.$breakpoint-mobile-min) and (max-width: v.$breakpoint-mobile-max) {
+      @content;
+    }
+  } @else if $breakpoint == below-tablet {
+    @media (max-width: (v.$breakpoint-tablet - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == tablet {
+    @media (min-width: v.$breakpoint-tablet) and (max-width: (v.$breakpoint-desktop - 1px)) {
+      @content;
+    }
+  } @else if $breakpoint == tablet-narrow {
+    @media (min-width: v.$breakpoint-tablet) and (max-width: (v.$breakpoint-tablet-narrow-max)) {
+      @content;
+    }
+  } @else if $breakpoint == tablet-compact {
+    @media (min-width: v.$breakpoint-tablet) and (max-width: (v.$breakpoint-tablet-compact-max)) {
+      @content;
+    }
+  } @else if $breakpoint == tablet-wide {
+    @media (min-width: v.$breakpoint-tablet) and (max-width: (v.$breakpoint-tablet-wide-max)) {
+      @content;
+    }
+  } @else if $breakpoint == below-desktop {
+    @media (max-width: (v.$breakpoint-desktop - 1px)) {
       @content;
     }
   } @else if $breakpoint == md {

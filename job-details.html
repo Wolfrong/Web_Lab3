@@ -11,15 +11,15 @@
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="common.skipToMain">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <%- include('./src/templates/partials/header.ejs', { activePage: 'details' }) %>
 
   <main class="job-details" id="main-content">
-    <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol class="breadcrumbs__list">
-        <li class="breadcrumbs__item"><a href="./index.html" data-i18n="nav.home">Home</a></li>
-        <li class="breadcrumbs__item"><a href="./jobs.html" data-i18n="common.jobsCatalog">Jobs Catalog</a></li>
+        <li class="breadcrumbs__item"><a href="./index.html">Home</a></li>
+        <li class="breadcrumbs__item"><a href="./jobs.html">Jobs Catalog</a></li>
         <li class="breadcrumbs__item" aria-current="page">Job details</li>
       </ol>
     </nav>
@@ -32,7 +32,7 @@
     <header class="job-detail__header" hidden>
       <div class="job-detail__brand-icon" aria-hidden="true"></div>
       <div class="job-detail__summary">
-        <h1 class="job-detail__title" id="job-detail-title" data-i18n="details.title">Senior Frontend Engineer</h1>
+        <h1 class="job-detail__title" id="job-detail-title">Senior Frontend Engineer</h1>
         <p class="job-detail__company">FlowForge</p>
         <div class="job-detail__status-row">
           <ul class="job-detail__meta" aria-label="Job characteristics"><li>Remote</li><li>Full-time</li><li>Senior</li></ul>
@@ -46,45 +46,45 @@
     <div class="job-details__layout" hidden>
       <article class="job-detail" aria-label="Job description">
         <section class="job-detail__section" aria-labelledby="about-role-title">
-          <h2 id="about-role-title" data-i18n="details.sections.about.title">About the role</h2>
-          <p data-i18n="details.sections.about.description">
+          <h2 id="about-role-title">About the role</h2>
+          <p>
             FlowForge builds developer tools for cloud teams. We are looking for a senior engineer
             to lead the web app that thousands of engineers use every day. You will work with
             product and design from idea to release.
           </p>
         </section>
         <section class="job-detail__section" aria-labelledby="responsibilities-title">
-          <h2 id="responsibilities-title" data-i18n="details.sections.responsibilities.title">Responsibilities</h2>
+          <h2 id="responsibilities-title">Responsibilities</h2>
           <ul>
-            <li data-i18n="details.sections.responsibilities.buildReact">Build and maintain the main React application</li>
-            <li data-i18n="details.sections.responsibilities.mentor">Review code and mentor middle-level engineers</li>
-            <li data-i18n="details.sections.responsibilities.performance">Improve performance and accessibility</li>
-            <li data-i18n="details.sections.responsibilities.designers">Work closely with designers on new features</li>
+            <li>Build and maintain the main React application</li>
+            <li>Review code and mentor middle-level engineers</li>
+            <li>Improve performance and accessibility</li>
+            <li>Work closely with designers on new features</li>
           </ul>
         </section>
         <section class="job-detail__section" aria-labelledby="requirements-title">
-          <h2 id="requirements-title" data-i18n="details.sections.requirements.title">Requirements</h2>
+          <h2 id="requirements-title">Requirements</h2>
           <ul>
-            <li data-i18n="details.sections.requirements.experience">5+ years of experience in frontend development</li>
-            <li data-i18n="details.sections.requirements.reactTypeScript">Strong knowledge of React and TypeScript</li>
-            <li data-i18n="details.sections.requirements.apis">Experience with REST or GraphQL APIs</li>
-            <li data-i18n="details.sections.requirements.english">Good written English</li>
+            <li>5+ years of experience in frontend development</li>
+            <li>Strong knowledge of React and TypeScript</li>
+            <li>Experience with REST or GraphQL APIs</li>
+            <li>Good written English</li>
           </ul>
         </section>
         <section class="job-detail__section" aria-labelledby="nice-to-have-title">
-          <h2 id="nice-to-have-title" data-i18n="details.sections.niceToHave.title">Nice to have</h2>
+          <h2 id="nice-to-have-title">Nice to have</h2>
           <ul>
-            <li data-i18n="details.sections.niceToHave.designSystems">Experience with design systems</li>
-            <li data-i18n="details.sections.niceToHave.testing">Testing with Cypress or Playwright</li>
+            <li>Experience with design systems</li>
+            <li>Testing with Cypress or Playwright</li>
           </ul>
         </section>
         <section class="job-detail__section" aria-labelledby="benefits-title">
-          <h2 id="benefits-title" data-i18n="details.sections.benefits.title">Benefits</h2>
+          <h2 id="benefits-title">Benefits</h2>
           <ul>
-            <li data-i18n="details.sections.benefits.equity">Equity options</li>
-            <li data-i18n="details.sections.benefits.flexibleHours">Flexible hours</li>
-            <li data-i18n="details.sections.benefits.daysOff">30 days off</li>
-            <li data-i18n="details.sections.benefits.learningBudget">Learning budget</li>
+            <li>Equity options</li>
+            <li>Flexible hours</li>
+            <li>30 days off</li>
+            <li>Learning budget</li>
           </ul>
         </section>
       </article>
